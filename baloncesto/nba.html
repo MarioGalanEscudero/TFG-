@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>NBA - MultiSport Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="preload" href="../style.css" as="style">
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    .contenido {
+      display: flex;
+      flex-direction: column;
+      width: 95%;
+      max-width: 1400px;
+      margin: 20px auto;
+    }
+
+    /* Tabs */
+    .tabs {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 20px;
+      border: none;
+      cursor: pointer;
+      background: #e0e0e0;
+      margin-right: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .tab-btn.active {
+      background: #1d428a; /* Azul NBA */
+      color: white;
+    }
+
+    .tab-btn[data-tab="west"].active {
+      background: #c8102e; /* Rojo NBA para el Oeste */
+    }
+
+    table {
+      width: 100%;
+      max-width: 600px;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-family: sans-serif;
+      background: white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th { background: #f4f4f4; font-weight: bold; }
+    
+    td img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .win-cell { font-weight: bold; color: #2e7d32; }
+    .loss-cell { font-weight: bold; color: #c62828; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MSC</div>
+    <h1><a href="../index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
+    <div class="auth">
+      <a href="#" id="loginBtn"><i class="fas fa-user-circle"></i> Iniciar sesión</a>
+      <div id="userMenu" class="user-menu" style="display:none">
+        <span id="userName"><i class="fas fa-user"></i> Usuario</span>
+        <div class="dropdown">
+          <button id="logoutBtn" class="dropdown-btn">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-container">
+      <a href="nba.html" class="active">NBA</a>
+      <a href="euroliga.html">Euroliga</a>
+      <a href="acb.html">ACB</a>
+    </div>
+  </nav>
+
+  <div class="contenido">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="east">Conferencia Este</button>
+      <button class="tab-btn" data-tab="west">Conferencia Oeste</button>
+    </div>
+
+    <table id="tabla-east">
+      <thead>
+        <tr>
+          <th>Pos</th>
+          <th>Equipo</th>
+          <th>V</th>
+          <th>D</th>
+          <th>%</th>
+        </tr>
+      </thead>
+      <tbody>
+        </tbody>
+    </table>
+
+    <table id="tabla-west" style="display:none;">
+      <thead>
+        <tr>
+          <th>Pos</th>
+          <th>Equipo</th>
+          <th>V</th>
+          <th>D</th>
+          <th>%</th>
+        </tr>
+      </thead>
+      <tbody>
+        </tbody>
+    </table>
+  </div>
+
+  <script>
+    const apiKey = "1fd0095b1165fd30c860872b709f5e5a";
+    // Usamos 2023 para asegurar que haya datos ahora mismo
+    const season = "2023"; 
+
+    function cargarClasificacion(conferencia, tablaId) {
+      fetch(`https://v2.nba.api-sports.io/standings?league=standard&season=${season}&conference=${conferencia}`, {
+        method: "GET",
+        headers: { "x-apisports-key": apiKey }
+      })
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.querySelector(`#${tablaId} tbody`);
+        tbody.innerHTML = "";
+
+        if (data.response && data.response.length > 0) {
+          // Ordenar por ranking
+          const sorted = data.response.sort((a, b) => a.conference.rank - b.conference.rank);
+          
+          sorted.forEach(item => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+              <td>${item.conference.rank}</td>
+              <td><img src="${item.team.logo}" alt="${item.team.name}"> ${item.team.name}</td>
+              <td class="win-cell">${item.win.total}</td>
+              <td class="loss-cell">${item.loss.total}</td>
+              <td>${item.win.percentage}</td>
+            `;
+            tbody.appendChild(row);
+          });
+        } else {
+          tbody.innerHTML = "<tr><td colspan='5'>No hay datos disponibles para esta conferencia.</td></tr>";
+        }
+      })
+      .catch(err => console.error("Error:", err));
+    }
+
+    // Cargar ambas tablas al iniciar
+    cargarClasificacion("east", "tabla-east");
+    cargarClasificacion("west", "tabla-west");
+
+    // Lógica de pestañas
+    const buttons = document.querySelectorAll(".tab-btn");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        if (btn.dataset.tab === "east") {
+          document.getElementById("tabla-east").style.display = "table";
+          document.getElementById("tabla-west").style.display = "none";
+        } else {
+          document.getElementById("tabla-east").style.display = "none";
+          document.getElementById("tabla-west").style.display = "table";
+        }
+      });
+    });
+  </script>
+
+  <!-- NOTICIAS -->
+    <div class="grid-noticias">
+
+    </div>
+
+  </div>
+
+  <footer>
+    <p>MultiSport Connect - ACB</p>
+  </footer>
+
+  <!-- Modal Login -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle">Iniciar sesión</h2>
+      <form id="loginForm">
+        <input type="text" name="nombre" placeholder="Nombre" id="campoNombre" style="display:none">
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit" id="submitBtn">Iniciar sesión</button>
+      </form>
+      <p class="switch">
+        ¿No tienes cuenta?
+        <a href="#" id="switchToRegister">Regístrate</a>
+      </p>
+    </div>
+  </div>
+
+  
+
+  <script src="../login.js"></script>
+</body>
+</html>

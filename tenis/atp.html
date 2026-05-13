@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tenis - MultiSport Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="preload" href="../style.css" as="style">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .contenido {
+      display: flex;
+      gap: 20px;
+      width: 95%;
+      max-width: 1400px;
+      margin: 30px auto;
+      align-items: flex-start;
+    }
+
+    #tabla-ranking {
+      width: 28%;
+      border-collapse: collapse;
+      font-size: 13px;
+      table-layout: fixed;
+      flex-shrink: 0;
+    }
+
+    #tabla-ranking th,
+    #tabla-ranking td {
+      padding: 6px;
+      text-align: center;
+    }
+
+    #tabla-ranking th:nth-child(2),
+    #tabla-ranking td:nth-child(2) {
+      text-align: left;
+    }
+
+    #tabla-ranking th {
+      font-weight: bold;
+      background-color: #111;
+      color: white;
+    }
+
+    #tabla-ranking td strong {
+      font-weight: bold;
+    }
+  </style>
+
+</head>
+
+<body>
+  <header>
+    <div class="logo">MSC</div>
+    <h1><a href="../index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
+    <div class="auth">
+      <!-- Botón login -->
+      <a href="#" id="loginBtn"><i class="fas fa-user-circle"></i> Iniciar sesión</a>
+      <!-- Menú de usuario -->
+      <div id="userMenu" class="user-menu" style="display:none">
+        <span id="userName"><i class="fas fa-user"></i> Usuario</span>
+        <div class="dropdown">
+          <button id="logoutBtn" class="dropdown-btn">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-container">
+      <a href="../tenis/atp.html">ATP</a>
+      <a href="../tenis/wta.html">WTA</a>
+      <a href="../tenis/grandSlam.html">Grand Slam</a>
+    </div>
+  </nav>
+
+  <div class="contenido">
+
+    <!-- RANKING A LA IZQUIERDA -->
+    <table id="tabla-ranking">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Jugador</th>
+          <th>Puntos</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <!-- AQUÍ LUEGO IRÁN TUS NOTICIAS -->
+    <div class="grid-noticias">
+    </div>
+
+  </div>
+
+  <script>
+    const apiKey = "a0bea7e3-f7dc-4587-afaf-a521cd8a9ae9"; // ← tu API key de balldontlie
+
+    // Mapa manual de jugadores TOP 20 → ISO2 para banderas
+    const playerFlags = {
+      "Carlos Alcaraz": "es",
+      "Jannik Sinner": "it",
+      "Alexander Zverev": "de",
+      "Novak Djokovic": "rs",
+      "Felix Auger-Aliassime": "ca",
+      "Alex de Minaur": "au",
+      "Lorenzo Musetti": "it",
+      "Ben Shelton": "us",
+      "Taylor Fritz": "us",
+      "Jack Draper": "gb",
+      "Alexander Bublik": "kz",
+      "Casper Ruud": "no",
+      "Daniil Medvedev": "ru",
+      "Alejandro Davidovich Fokina": "es",
+      "Holger Rune": "dk",
+      "Andrey Rublev": "ru",
+      "Karen Khachanov": "ru",
+      "Jakub Mensik": "cz",
+      "Jiri Lehecka": "cz",
+      "Tommy Paul": "us"
+    };
+
+
+    fetch("https://api.balldontlie.io/atp/v1/rankings", {
+      headers: {
+        "Authorization": apiKey
+      }
+    })
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.querySelector("#tabla-ranking tbody");
+
+        // Solo Top 20
+        data.data.slice(0, 20).forEach(player => {
+          const fullName = `${player.player.first_name} ${player.player.last_name}`;
+          const iso2 = playerFlags[fullName] || "un"; // si no está, usa bandera genérica
+          const flagUrl = `https://flagcdn.com/w40/${iso2}.png`;
+
+          const fila = document.createElement("tr");
+
+          fila.innerHTML = `
+        <td>${player.rank}</td>
+        <td>
+          <img src="${flagUrl}" width="20" style="vertical-align:middle; margin-right:6px;">
+          ${fullName}
+        </td>
+        <td><strong>${player.points}</strong></td>
+      `;
+
+          // Destacar Top 3
+          if (player.rank === 1) fila.style.backgroundColor = "#ffd70020";
+          if (player.rank === 2) fila.style.backgroundColor = "#c0c0c020";
+          if (player.rank === 3) fila.style.backgroundColor = "#cd7f3220";
+
+          tbody.appendChild(fila);
+        });
+      })
+      .catch(err => console.log("Error cargando ranking", err));
+  </script>
+
+  <footer>
+    <p>MultiSport Connect - Tenis</p>
+  </footer>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle">Iniciar sesión</h2>
+      <form id="loginForm">
+        <input type="text" name="nombre" placeholder="Nombre" id="campoNombre" style="display:none">
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit" id="submitBtn">Iniciar sesión</button>
+      </form>
+      <p class="switch">
+        ¿No tienes cuenta?
+        <a href="#" id="switchToRegister">Regístrate</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="../login.js"></script>
+</body>
+
+</html>

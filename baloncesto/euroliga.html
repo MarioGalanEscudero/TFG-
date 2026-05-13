@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Euroliga - MultiSport Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="preload" href="../style.css" as="style">
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    .contenido {
+      display: flex;
+      gap: 20px;
+      width: 95%;
+      max-width: 1400px;
+      margin: 30px auto;
+      align-items: flex-start;
+    }
+
+    #tabla-clasificacion {
+  width: 28%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+#tabla-clasificacion th,
+#tabla-clasificacion td {
+  padding: 3px 6px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#tabla-clasificacion th:nth-child(1),
+#tabla-clasificacion td:nth-child(1) {
+  width: 7%;
+}
+
+#tabla-clasificacion th:nth-child(2),
+#tabla-clasificacion td:nth-child(2) {
+  width: 40%;
+  text-align: left;
+  font-size: 12px;
+}
+
+#tabla-clasificacion th:nth-child(n+3),
+#tabla-clasificacion td:nth-child(n+3) {
+  width: 11%;
+}
+
+#tabla-clasificacion td img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">MSC</div>
+    <h1><a href="../index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
+    <div class="auth">
+      <!-- Botón login -->
+      <a href="#" id="loginBtn"><i class="fas fa-user-circle"></i> Iniciar sesión</a>
+      <!-- Menú de usuario -->
+      <div id="userMenu" class="user-menu" style="display:none">
+        <span id="userName"><i class="fas fa-user"></i> Usuario</span>
+        <div class="dropdown">
+          <button id="logoutBtn" class="dropdown-btn">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-container">
+      <a href="../baloncesto/nba.html">NBA</a>
+      <a href="../baloncesto/euroliga.html">Euroliga</a>
+      <a href="../baloncesto/acb.html">ACB</a>
+    </div>
+  </nav>
+
+  <div class="contenido">
+
+    <!-- TABLA EUROLIGA -->
+    <table id="tabla-clasificacion">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Equipo</th>
+          <th>PJ</th>
+          <th>W</th>
+          <th>L</th>
+          <th>PA</th> <!-- Solo PA, PF eliminado -->
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script>
+      const apiKey = "1fd0095b1165fd30c860872b709f5e5a";
+
+      fetch("https://v1.basketball.api-sports.io/standings?league=120&season=2024", {
+        method: "GET",
+        headers: {
+          "x-apisports-key": apiKey
+        }
+      })
+        .then(response => response.json())
+        .then(data => {
+
+          const standings = data.response[0];
+          const tbody = document.querySelector("#tabla-clasificacion tbody");
+
+          standings.forEach(team => {
+
+            const fila = document.createElement("tr");
+
+            // Colores Euroliga
+            if (team.position <= 6) {
+              fila.style.backgroundColor = "#bfe3c0"; // Playoffs directos
+            } else if (team.position <= 10) {
+              fila.style.backgroundColor = "#f6c28b"; // Play-in
+            }
+
+            fila.innerHTML = `
+          <td>${team.position}</td>
+          <td><img src="${team.team.logo}" alt="${team.team.name}"> ${team.team.name}</td>
+          <td>${team.games.played}</td>
+          <td>${team.games.win.total}</td>
+          <td>${team.games.lose.total}</td>
+          <td>${team.points.against}</td> <!-- PF eliminado -->
+        `;
+
+            tbody.appendChild(fila);
+          });
+
+        })
+        .catch(error => console.log("Error cargando Euroliga:", error));
+    </script>
+
+
+    <!-- NOTICIAS -->
+    <div class="grid-noticias">
+
+    </div>
+
+  </div>
+
+  <footer>
+    <p>MultiSport Connect - Euroliga</p>
+  </footer>
+
+  <!-- Modal Login -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle">Iniciar sesión</h2>
+      <form id="loginForm">
+        <input type="text" name="nombre" placeholder="Nombre" id="campoNombre" style="display:none">
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit" id="submitBtn">Iniciar sesión</button>
+      </form>
+      <p class="switch">
+        ¿No tienes cuenta?
+        <a href="#" id="switchToRegister">Regístrate</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="../login.js"></script>
+</body>
+
+</html>
