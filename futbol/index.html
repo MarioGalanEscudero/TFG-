@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Fútbol - MultiSport Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="preload" href="../style.css" as="style">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo">MSC</div>
+    <h1><a href="../index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
+    <div class="auth">
+      <!-- Botón login -->
+      <a href="#" id="loginBtn"><i class="fas fa-user-circle"></i> Iniciar sesión</a>
+      <!-- Menú de usuario -->
+      <div id="userMenu" class="user-menu" style="display:none">
+        <span id="userName"><i class="fas fa-user"></i> Usuario</span>
+        <div class="dropdown">
+          <button id="logoutBtn" class="dropdown-btn">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-container">
+      <a href="premierLegue.html">Premier League</a>
+      <a href="laLiga.html">LaLiga</a>
+      <a href="bundesliga.html">Bundesliga</a>
+      <a href="serieA.html">Serie A</a>
+      <a href="ligue1.html">Ligue 1</a>
+      <a href="champions.html">Champions</a>
+      <a href="europaLegue.html">Europa League</a>
+    </div>
+  </nav>
+  <!-- Noticias -->
+  <main class="contenido">
+    <div class="grid-noticias" id="noticias-container" data-deporte="1"></div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('noticias-container');
+        const deporte = container.getAttribute('data-deporte');
+
+        fetch(`../php/getNoticias.php?deporte=${deporte}`)
+          .then(res => res.json())
+          .then(noticias => {
+            noticias.forEach(n => {
+              const article = document.createElement('article');
+              article.className = 'tarjeta';
+              article.innerHTML = `
+            <a href="../php/noticia.php?id=${n.id}">
+              <img src="${n.imagen}" alt="${n.titulo}">
+              <div class="info">
+                <span class="categoria">${n.competicion}</span>
+                <h3>${n.titulo}</h3>
+                <p>${n.descripcion}</p>
+              </div>
+            </a>
+          `;
+              container.appendChild(article);
+            });
+          })
+          .catch(err => console.error("Error cargando noticias:", err));
+      });
+    </script>
+
+
+  </main>
+
+  <footer>
+    <p>MultiSport Connect - Fútbol</p>
+  </footer>
+
+  <!-- MODAL LOGIN -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle">Iniciar sesión</h2>
+      <form id="loginForm">
+        <input type="text" name="nombre" placeholder="Nombre" id="campoNombre" style="display:none">
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit" id="submitBtn">Iniciar sesión</button>
+      </form>
+      <p class="switch">
+        ¿No tienes cuenta?
+        <a href="#" id="switchToRegister">Regístrate</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="../login.js"></script>
+</body>
+
+</html>

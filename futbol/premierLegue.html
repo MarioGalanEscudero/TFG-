@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Fútbol - MultiSport Connect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="preload" href="../style.css" as="style">
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    /* Contenedor tabla + noticias lado a lado */
+    .contenido {
+      display: flex;
+      gap: 20px;
+      width: 95%;
+      max-width: 1400px;
+      margin: 30px auto;
+      align-items: flex-start;
+    }
+
+    #tabla-clasificacion {
+      width: 28%;
+      border-collapse: collapse;
+      font-size: 13px;
+      table-layout: fixed;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    #tabla-clasificacion th,
+    #tabla-clasificacion td {
+      padding: 3px 6px;
+      text-align: center;
+      overflow-wrap: break-word;
+      white-space: normal;
+      vertical-align: middle;
+    }
+
+    /* Ajuste columna de nombres de equipo */
+    #tabla-clasificacion th:nth-child(2),
+    #tabla-clasificacion td:nth-child(2) {
+      width: 40%;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      font-size: 12px;
+    }
+
+    #tabla-clasificacion th:nth-child(1),
+    #tabla-clasificacion td:nth-child(1) {
+      width: 7%;
+    }
+
+    /* Ajuste de las otras columnas (PJ, V, D, DG, Pts) */
+    #tabla-clasificacion th:nth-child(3),
+    #tabla-clasificacion td:nth-child(3),
+    #tabla-clasificacion th:nth-child(4),
+    #tabla-clasificacion td:nth-child(4),
+    #tabla-clasificacion th:nth-child(5),
+    #tabla-clasificacion td:nth-child(5),
+    #tabla-clasificacion th:nth-child(6),
+    #tabla-clasificacion td:nth-child(6),
+    #tabla-clasificacion th:nth-child(7),
+    #tabla-clasificacion td:nth-child(7) {
+      width: 11%;
+    }
+
+    #tabla-clasificacion th {
+      font-weight: bold;
+    }
+
+    #tabla-clasificacion td strong {
+      font-weight: bold;
+    }
+
+    /* Logos de los equipos */
+    #tabla-clasificacion td img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+
+
+    /* Noticias */
+    .grid-noticias {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      flex: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">MSC</div>
+    <h1><a href="../index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
+    <div class="auth">
+      <!-- Botón login -->
+      <a href="#" id="loginBtn"><i class="fas fa-user-circle"></i> Iniciar sesión</a>
+      <!-- Menú de usuario -->
+      <div id="userMenu" class="user-menu" style="display:none">
+        <span id="userName"><i class="fas fa-user"></i> Usuario</span>
+        <div class="dropdown">
+          <button id="logoutBtn" class="dropdown-btn">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-container">
+      <a href="premierLegue.html">Premier League</a>
+      <a href="laLiga.html">LaLiga</a>
+      <a href="bundesliga.html">Bundesliga</a>
+      <a href="serieA.html">Serie A</a>
+      <a href="ligue1.html">Ligue 1</a>
+      <a href="champions.html">Champions</a>
+      <a href="europaLegue.html">Europa League</a>
+    </div>
+  </nav>
+
+  <div class="contenido">
+    <!-- TABLA A LA IZQUIERDA -->
+    <table id="tabla-clasificacion">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Equipo</th>
+          <th>PJ</th>
+          <th>W</th>
+          <th>L</th>
+          <th>DG</th>
+          <th>Pts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <script>
+          const apiKey = "1fd0095b1165fd30c860872b709f5e5a";
+
+          fetch("https://v3.football.api-sports.io/standings?league=39&season=2024", {
+            headers: { "x-apisports-key": apiKey }
+          })
+            .then(res => res.json())
+            .then(data => {
+              const equipos = data.response[0].league.standings[0];
+              const tbody = document.querySelector("#tabla-clasificacion tbody");
+
+              equipos.forEach(e => {
+                const fila = document.createElement("tr");
+
+                // Determinar color según la posición
+                let color = "";
+                const rank = e.rank;
+
+                if (rank <= 5) {
+                  color = "#aecbfa"; // Champions
+                }
+                else if (rank == 6) {
+                  color = "#f6c28b"; // Europa League
+                }
+                else if (rank == 7) {
+                  color = "#bfe3c0"; // Conference League
+                }
+                else if (rank >= 18) {
+                  color = "#f28b82"; // Descenso
+                }
+
+                fila.style.backgroundColor = color;
+
+                fila.innerHTML = `
+                <td>${e.rank}</td>
+                <td><img src="${e.team.logo}" alt="${e.team.name}"> ${e.team.name}</td>
+                <td>${e.all.played}</td>
+                <td>${e.all.win}</td>
+                <td>${e.all.lose}</td>
+                <td>${e.goalsDiff}</td>
+                <td><strong>${e.points}</strong></td>
+                `;
+                tbody.appendChild(fila);
+              });
+            })
+            .catch(err => console.log("Error cargando clasificación", err));
+        </script>
+      </tbody>
+    </table>
+
+    <!-- NOTICIAS A LA DERECHA -->
+    <div class="grid-noticias" id="noticias-container" data-competicion="1"></div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('noticias-container');
+        const competicion = container.getAttribute('data-competicion');
+
+        fetch(`../php/getNoticias.php?competicion=${competicion}`)
+          .then(res => res.json())
+          .then(noticias => {
+            noticias.forEach(n => {
+              const article = document.createElement('article');
+              article.className = 'tarjeta';
+              article.innerHTML = `
+            <a href="../php/noticia.php?id=${n.id}">
+              <img src="${n.imagen}" alt="${n.titulo}">
+              <div class="info">
+                <span class="categoria">${n.competicion}</span>
+                <h3>${n.titulo}</h3>
+                <p>${n.descripcion}</p>
+              </div>
+            </a>
+          `;
+              container.appendChild(article);
+            });
+          })
+          .catch(err => console.error("Error cargando noticias:", err));
+      });
+    </script>
+
+  </div>
+
+
+  <footer>
+    <p>MultiSport Connect - Fútbol</p>
+  </footer>
+
+  <!-- Modal Login -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle">Iniciar sesión</h2>
+      <form id="loginForm">
+        <input type="text" name="nombre" placeholder="Nombre" id="campoNombre" style="display:none">
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit" id="submitBtn">Iniciar sesión</button>
+      </form>
+      <p class="switch">
+        ¿No tienes cuenta?
+        <a href="#" id="switchToRegister">Regístrate</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="../login.js"></script>
+
+</body>
+
+</html>
