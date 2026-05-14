@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-
   const modal = document.getElementById("loginModal");
   const loginBtn = document.getElementById("loginBtn");
   const close = document.querySelector(".close");
@@ -8,50 +7,60 @@ document.addEventListener("DOMContentLoaded", () => {
   const submitBtn = document.getElementById("submitBtn");
   const switchLink = document.getElementById("switchToRegister");
   const campoNombre = document.getElementById("campoNombre");
-
   const userMenu = document.getElementById("userMenu");
   const userNameSpan = document.getElementById("userName");
   const logoutBtn = document.getElementById("logoutBtn");
 
   let modo = "login";
 
-  // Función para mostrar u ocultar el formulario según si hay usuario
-  // LA HEMOS MOVIDO PARA QUE BUSQUE LOS ELEMENTOS CADA VEZ QUE SE LLAMA
   function verificarSesionComentarios() {
+    const usuarioActivo = localStorage.getItem("usuario");
+    const rol = localStorage.getItem("rol");
+
+    // Limpieza automática si hay datos corruptos de pruebas anteriores
+    if (usuarioActivo && usuarioActivo.includes("{")) {
+        localStorage.clear();
+        location.reload();
+        return;
+    }
+
     const seccionEscribir = document.getElementById("seccion-escribir-comentario");
     const avisoLogin = document.getElementById("aviso-login-comentario");
-    const usuarioActivo = localStorage.getItem("usuario");
+    const adminElements = document.querySelectorAll(".solo-admin");
 
     if (usuarioActivo) {
       if (seccionEscribir) seccionEscribir.style.display = "block";
       if (avisoLogin) avisoLogin.style.display = "none";
+      
+      if (rol === "admin") {
+        adminElements.forEach(el => el.style.display = "block");
+      } else {
+        adminElements.forEach(el => el.style.display = "none");
+      }
     } else {
       if (seccionEscribir) seccionEscribir.style.display = "none";
       if (avisoLogin) avisoLogin.style.display = "block";
+      adminElements.forEach(el => el.style.display = "none");
     }
   }
 
-  // Comprobar si hay usuario en localStorage al cargar la página
+  // Comprobar sesión al cargar
   const usuario = localStorage.getItem("usuario");
-  if (usuario) {
+  if (usuario && !usuario.includes("{")) {
     if(loginBtn) loginBtn.style.display = "none";
     if(userMenu) userMenu.style.display = "inline-block";
     if(userNameSpan) userNameSpan.textContent = `Bienvenido, ${usuario} `;
   }
 
-  // Ejecutar verificación de comentarios al cargar
   verificarSesionComentarios();
 
-  // Abrir modal al hacer clic
   loginBtn?.addEventListener("click", e => {
     e.preventDefault();
     modal.style.display = "flex";
   });
 
-  // Cerrar modal
   close?.addEventListener("click", () => modal.style.display = "none");
 
-  // Cambiar entre login / registro
   switchLink?.addEventListener("click", e => {
     e.preventDefault();
     if (modo === "login") {
@@ -69,67 +78,50 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Enviar formulario (Login o Registro)
   form?.addEventListener("submit", e => {
     e.preventDefault();
     const data = new FormData(form);
-
-    let basePath = "";
-    if (window.location.pathname.split("/").length > 3) {
-      basePath = "../";
-    }
-
-    const url = modo === "login"
-      ? `${basePath}php/login.php`
-      : `${basePath}php/registro.php`;
+    let basePath = window.location.pathname.split("/").length > 3 ? "../" : "";
+    const url = modo === "login" ? `${basePath}php/login.php` : `${basePath}php/registro.php`;
 
     fetch(url, { method: "POST", body: data })
-      .then(res => res.text())
+      .then(res => modo === "login" ? res.json() : res.text())
       .then(res => {
-        if (res === "ok" && modo === "registro") {
-          modo = "login";
-          title.textContent = "Iniciar sesión";
-          submitBtn.textContent = "Iniciar sesión";
-          switchLink.textContent = "Regístrate";
-          campoNombre.style.display = "none";
-          form.reset();
-          alert("Registro completado. Ahora inicia sesión.");
+        if (modo === "registro") {
+          if (res === "ok") {
+            alert("Registro completado. Ahora inicia sesión.");
+            location.reload();
+          } else {
+            alert("Error en el registro");
+          }
           return;
         }
 
-        if (res !== "error" && modo === "login") {
-          localStorage.setItem("usuario", res);
-          if(loginBtn) loginBtn.style.display = "none";
-          if(userMenu) userMenu.style.display = "inline-block";
-          if(userNameSpan) userNameSpan.textContent = `Bienvenido, ${res} `;
-          modal.style.display = "none";
-          
-          // --- ESTO ES CLAVE ---
-          // Forzamos la actualización de la vista de comentarios
-          verificarSesionComentarios();
+        if (modo === "login") {
+          if (res.status === "success") {
+            localStorage.setItem("usuario", res.nombre);
+            localStorage.setItem("rol", res.rol);
+            location.reload(); 
+          } else {
+            alert("Datos incorrectos");
+          }
         }
-
-        if (res === "error") {
-          alert("Datos incorrectos o correo ya registrado");
-        }
-      });
+      })
+      .catch(err => console.error("Error:", err));
   });
 
-  // Cerrar sesión
   logoutBtn?.addEventListener("click", () => {
     localStorage.removeItem("usuario");
-    if(userMenu) userMenu.style.display = "none";
-    if(loginBtn) loginBtn.style.display = "inline-block";
-    verificarSesionComentarios();
+    localStorage.removeItem("rol"); 
+    location.reload();
   });
 
-  // Capturar el envío del comentario
+  // Comentarios
   const formComentario = document.getElementById("formComentario");
   formComentario?.addEventListener("submit", e => {
     e.preventDefault();
     const formData = new FormData(formComentario);
     formData.append("usuario_nombre", localStorage.getItem("usuario"));
-
     let basePath = window.location.pathname.split("/").length > 3 ? "../" : "";
 
     fetch(`${basePath}php/guardar_comentario.php`, {
@@ -145,5 +137,4 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
   });
-
 });
