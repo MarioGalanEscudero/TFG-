@@ -36,9 +36,39 @@
     </div>
   </nav>
 
-  <div class="contenido">
-    <!-- Noticias de motor -->
-  </div>
+  <main class="contenido">
+    <div class="grid-noticias" id="noticias-container" data-deporte="4"></div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('noticias-container');
+        const deporte = container.getAttribute('data-deporte');
+
+        fetch(`../php/getNoticias.php?deporte=${deporte}`)
+          .then(res => res.json())
+          .then(noticias => {
+            noticias.forEach(n => {
+              const article = document.createElement('article');
+              article.className = 'tarjeta';
+              article.innerHTML = `
+            <a href="../php/noticia.php?id=${n.id}">
+              <img src="${n.imagen}" alt="${n.titulo}">
+              <div class="info">
+                <span class="categoria">${n.competicion}</span>
+                <h3>${n.titulo}</h3>
+                <p>${n.descripcion}</p>
+              </div>
+            </a>
+          `;
+              container.appendChild(article);
+            });
+          })
+          .catch(err => console.error("Error cargando noticias:", err));
+      });
+    </script>
+
+
+  </main>
 
   <footer>
     <p>MultiSport Connect - Motor</p>
@@ -65,3 +95,4 @@
   <script src="../login.js"></script>
 </body>
 </html>
+
