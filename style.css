@@ -1,4 +1,6 @@
-/* General */
+/* =======================================================
+   1. ESTILOS GENERALES Y ESTRUCTURA BASE
+   ======================================================= */
 body {
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -83,12 +85,28 @@ nav a:hover {
   color: white;
 }
 
-/* SECCIÓN PRINCIPAL: DISTRIBUCIÓN EN 2 COLUMNAS */
+/* Contenedor estándar (Usado por defecto en la página de Fútbol) */
 .contenido {
   flex: 1;
   width: 95%;
   max-width: 1400px;
   margin: 30px auto;
+}
+
+.titulo-seccion {
+  border-left: 6px solid #e21b1b;
+  padding-left: 15px;
+  margin-bottom: 25px;
+  font-size: 24px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+
+/* =======================================================
+   2. DISTRIBUCIÓN EXCLUSIVA PARA LA PÁGINA PRINCIPAL
+   ======================================================= */
+.principal-dos-columnas {
   display: grid;
   grid-template-columns: 2.6fr 1fr; /* Izquierda grande, derecha estrecha */
   gap: 40px;
@@ -106,15 +124,6 @@ nav a:hover {
   width: 100%;
 }
 
-.titulo-seccion {
-  border-left: 6px solid #e21b1b;
-  padding-left: 15px;
-  margin-bottom: 25px;
-  font-size: 24px;
-  text-transform: uppercase;
-  font-weight: bold;
-}
-
 /* Ajuste de títulos dentro de la barra lateral */
 .widget-sidebar .titulo-seccion {
   font-size: 18px;
@@ -122,14 +131,16 @@ nav a:hover {
   margin-bottom: 15px;
 }
 
-/* Rejilla interna para las noticias de la Base de Datos */
+
+/* =======================================================
+   3. REJILLA Y TARJETAS DE NOTICIAS (COMPARTIDO)
+   ======================================================= */
 .grid-noticias {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 25px;
 }
 
-/* Tarjetas de noticias */
 .tarjeta {
   background: white;
   border-radius: 4px;
@@ -189,7 +200,10 @@ nav a:hover {
   display: block;
 }
 
-/* --- SIDEBAR: PRÓXIMOS PARTIDOS --- */
+
+/* =======================================================
+   4. SIDEBAR: PRÓXIMOS PARTIDOS
+   ======================================================= */
 .contenedor-partidos {
   display: flex;
   flex-direction: column;
@@ -209,7 +223,7 @@ nav a:hover {
   justify-content: space-between;
   font-size: 11px;
   color: #666;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -223,12 +237,11 @@ nav a:hover {
   color: #1a1a1a;
 }
 
-/* Manejo de la estructura interna de cada equipo */
 .equipo {
   width: 42%;
   display: flex;
   align-items: center;
-  gap: 8px; /* Separación entre escudo y texto */
+  gap: 8px;
 }
 
 .equipo-local {
@@ -241,11 +254,10 @@ nav a:hover {
   justify-content: flex-end;
 }
 
-/* Control estricto del tamaño del escudo */
 .escudo {
   width: 25px;
   height: 25px;
-  object-fit: contain; /* Evita que el logo se deforme si no es 1:1 */
+  object-fit: contain;
 }
 
 .vs {
@@ -258,7 +270,10 @@ nav a:hover {
   flex-shrink: 0;
 }
 
-/* --- SIDEBAR: ENCUESTA BALÓN DE ORO --- */
+
+/* =======================================================
+   5. SIDEBAR: ENCUESTA BALÓN DE ORO
+   ======================================================= */
 .tarjeta-encuesta {
   background: white;
   border-radius: 4px;
@@ -281,7 +296,7 @@ nav a:hover {
   font-size: 13.5px;
   font-weight: 600;
   color: #444;
-  padding: 6px 12px; /* Reducido ligeramente para compensar la altura de la foto */
+  padding: 6px 12px;
   border: 1px solid #eee;
   border-radius: 4px;
   transition: background 0.2s, border-color 0.2s;
@@ -300,14 +315,13 @@ nav a:hover {
   flex-shrink: 0;
 }
 
-/* Control estricto y diseño circular para las caras de los jugadores */
 .foto-jugador {
   width: 40px;
   height: 40px;
-  border-radius: 60%; /* Hace la foto completamente redonda */
-  object-fit: cover;   /* Centra y encuadra la cara sin deformar la imagen */
-  margin-right: 12px;  /* Espacio entre la foto y el nombre del jugador */
-  border: 1px solid #ddd; /* Un borde sutil gris para que destaque sobre el fondo blanco */
+  border-radius: 50%; /* Corregido a 50% para círculos perfectos */
+  object-fit: cover;
+  margin-right: 12px;
+  border: 1px solid #ddd;
 }
 
 .btn-votar {
@@ -330,7 +344,10 @@ nav a:hover {
   background: #c21717;
 }
 
-/* Footer */
+
+/* =======================================================
+   6. COMPONENTES: FOOTER, MODALES Y MENÚS
+   ======================================================= */
 footer {
   background: #1a1a1a;
   color: #999;
@@ -369,7 +386,7 @@ footer {
   opacity: 0.85;
 }
 
-/* MODAL LOGIN */
+/* Modal Login */
 .modal {
   display: none;
   position: fixed;
@@ -496,9 +513,12 @@ footer {
   background-color: #f2f2f2;
 }
 
-/* RESPONSIVE MÓVILES */
+
+/* =======================================================
+   7. RESPONSIVE (MÓVILES Y PANTALLAS PEQUEÑAS)
+   ======================================================= */
 @media (max-width: 992px) {
-  .contenido {
+  .principal-dos-columnas {
     grid-template-columns: 1fr;
     gap: 30px;
   }
