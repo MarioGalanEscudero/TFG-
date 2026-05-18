@@ -83,12 +83,27 @@ nav a:hover {
   color: white;
 }
 
-/* SECCIÓN DE NOTICIAS */
+/* SECCIÓN PRINCIPAL: DISTRIBUCIÓN EN 2 COLUMNAS */
 .contenido {
   flex: 1;
   width: 95%;
   max-width: 1400px;
   margin: 30px auto;
+  display: grid;
+  grid-template-columns: 2.6fr 1fr; /* Izquierda grande, derecha estrecha */
+  gap: 40px;
+  align-items: start;
+}
+
+.columna-izquierda {
+  width: 100%;
+}
+
+.columna-derecha {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  width: 100%;
 }
 
 .titulo-seccion {
@@ -96,21 +111,32 @@ nav a:hover {
   padding-left: 15px;
   margin-bottom: 25px;
   font-size: 24px;
+  text-transform: uppercase;
+  font-weight: bold;
 }
 
+/* Ajuste de títulos dentro de la barra lateral */
+.widget-sidebar .titulo-seccion {
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+/* Rejilla interna para las noticias de la Base de Datos */
 .grid-noticias {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  /* Se adapta solo */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 25px;
 }
 
+/* Tarjetas de noticias */
 .tarjeta {
   background: white;
   border-radius: 4px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s;
+  cursor: pointer;
 }
 
 .tarjeta:hover {
@@ -138,6 +164,7 @@ nav a:hover {
   margin: 10px 0;
   font-size: 18px;
   line-height: 1.3;
+  color: #1a1a1a;
 }
 
 .info p {
@@ -156,19 +183,154 @@ nav a:hover {
   border-bottom: 2px solid #e21b1b;
 }
 
-/* Quitar link de noticias */
 .tarjeta a {
   text-decoration: none;
   color: inherit;
   display: block;
 }
 
-.tarjeta {
+/* --- SIDEBAR: PRÓXIMOS PARTIDOS --- */
+.contenedor-partidos {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tarjeta-partido {
+  background: white;
+  border-radius: 4px;
+  padding: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #1a1a1a;
+}
+
+.partido-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.partido-equipos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+/* Manejo de la estructura interna de cada equipo */
+.equipo {
+  width: 42%;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Separación entre escudo y texto */
+}
+
+.equipo-local {
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.equipo-visitante {
+  text-align: right;
+  justify-content: flex-end;
+}
+
+/* Control estricto del tamaño del escudo */
+.escudo {
+  width: 25px;
+  height: 25px;
+  object-fit: contain; /* Evita que el logo se deforme si no es 1:1 */
+}
+
+.vs {
+  color: white;
+  font-size: 10px;
+  background: #e21b1b;
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* --- SIDEBAR: ENCUESTA BALÓN DE ORO --- */
+.tarjeta-encuesta {
+  background: white;
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta-encuesta h3 {
+  margin: 0 0 18px 0;
+  font-size: 15px;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
+
+.opcion-encuesta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
   cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #444;
+  padding: 6px 12px; /* Reducido ligeramente para compensar la altura de la foto */
+  border: 1px solid #eee;
+  border-radius: 4px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.opcion-encuesta:hover {
+  background: #f9f9f9;
+  border-color: #e21b1b;
+}
+
+.opcion-encuesta input[type="radio"] {
+  margin-right: 12px;
+  accent-color: #e21b1b;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Control estricto y diseño circular para las caras de los jugadores */
+.foto-jugador {
+  width: 40px;
+  height: 40px;
+  border-radius: 60%; /* Hace la foto completamente redonda */
+  object-fit: cover;   /* Centra y encuadra la cara sin deformar la imagen */
+  margin-right: 12px;  /* Espacio entre la foto y el nombre del jugador */
+  border: 1px solid #ddd; /* Un borde sutil gris para que destaque sobre el fondo blanco */
+}
+
+.btn-votar {
+  width: 100%;
+  padding: 12px;
+  background: #e21b1b;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.3s;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.btn-votar:hover {
+  background: #c21717;
 }
 
 /* Footer */
-
 footer {
   background: #1a1a1a;
   color: #999;
@@ -207,8 +369,7 @@ footer {
   opacity: 0.85;
 }
 
-
-/* MODAL OCULTO POR DEFECTO */
+/* MODAL LOGIN */
 .modal {
   display: none;
   position: fixed;
@@ -230,8 +391,10 @@ footer {
   position: relative;
 }
 
+.modal-content h2 {
+  text-align: center;
+}
 
-/* INPUTS */
 .modal-content input {
   width: 100%;
   padding: 10px;
@@ -241,7 +404,6 @@ footer {
   border-radius: 5px;
 }
 
-/* BOTÓN */
 .modal-content button {
   width: 100%;
   padding: 10px;
@@ -258,10 +420,10 @@ footer {
   background: #c21717;
 }
 
-/* ENLACE SWITCH */
 .switch {
   margin-top: 15px;
   font-size: 14px;
+  text-align: center;
 }
 
 .switch a {
@@ -270,7 +432,6 @@ footer {
   cursor: pointer;
 }
 
-/* CERRAR MODAL */
 .close {
   position: absolute;
   top: 10px;
@@ -279,9 +440,7 @@ footer {
   cursor: pointer;
 }
 
-
-
-/* Contenedor del usuario logueado */
+/* Menú de usuario logueado */
 .user-menu {
   position: relative;
   display: inline-block;
@@ -298,14 +457,12 @@ footer {
   background-color: #2a2a42;
 }
 
-/* Nombre de usuario */
 .user-menu #userName {
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
-/* Dropdown */
 .user-menu .dropdown {
   display: none;
   position: absolute;
@@ -319,12 +476,10 @@ footer {
   z-index: 100;
 }
 
-/* Mostrar dropdown al pasar el ratón */
 .user-menu:hover .dropdown {
   display: block;
 }
 
-/* Botón Cerrar sesión */
 .dropdown-btn {
   width: 100%;
   padding: 10px;
@@ -337,17 +492,14 @@ footer {
   transition: background 0.2s;
 }
 
-/* CENTRAR TÍTULO DEL MODAL */
-.modal-content h2 {
-  text-align: center;
-}
-
-/* CENTRAR TEXTO DE REGISTRO */
-.modal-content .switch {
-  text-align: center;
-}
-
-
 .dropdown-btn:hover {
   background-color: #f2f2f2;
+}
+
+/* RESPONSIVE MÓVILES */
+@media (max-width: 992px) {
+  .contenido {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
 }

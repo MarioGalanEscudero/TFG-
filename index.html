@@ -35,40 +35,126 @@
     </div>
   </nav>
 
-  <main class="contenido">
-    <h2 class="titulo-seccion">ÚLTIMAS NOTICIAS</h2>
+  <main class="contenido main-dos-columnas">
+    
+    <section class="columna-izquierda">
+      <h2 class="titulo-seccion">ÚLTIMAS NOTICIAS</h2>
+      
+      <div class="grid-noticias">
+        <article class="tarjeta">
+          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=500" alt="Futbol">
+          <div class="info">
+            <span class="categoria">FÚTBOL</span>
+            <h3>El mercado de fichajes se rompe: sorpresa de última hora</h3>
+            <p>Un giro inesperado en las negociaciones cambia el destino del delantero estrella de la temporada...</p>
+            <a href="#" class="leer-mas">Leer noticia</a>
+          </div>
+        </article>
 
-    <div class="grid-noticias">
-      <article class="tarjeta">
-        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=500" alt="Futbol">
-        <div class="info">
-          <span class="categoria">FÚTBOL</span>
-          <h3>El mercado de fichajes se rompe: sorpresa de última hora</h3>
-          <p>Un giro inesperado en las negociaciones cambia el destino del delantero estrella de la temporada...</p>
-          <a href="#" class="leer-mas">Leer noticia</a>
-        </div>
-      </article>
+        <article class="tarjeta">
+          <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=500" alt="Baloncesto">
+          <div class="info">
+            <span class="categoria">BALONCESTO</span>
+            <h3>Final de infarto en la liga nacional</h3>
+            <p>Un triple en el último segundo decide el campeón tras tres prórrogas históricas.</p>
+            <a href="#" class="leer-mas">Leer noticia</a>
+          </div>
+        </article>
 
-      <article class="tarjeta">
-        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=500" alt="Baloncesto">
-        <div class="info">
-          <span class="categoria">BALONCESTO</span>
-          <h3>Final de infarto en la liga nacional</h3>
-          <p>Un triple en el último segundo decide el campeón tras tres prórrogas históricas.</p>
-          <a href="#" class="leer-mas">Leer noticia</a>
+        <article class="tarjeta">
+          <img src="https://i.blogs.es/97e463/formula-1-autonomo/500_333.jpeg" alt="Motor">
+          <div class="info">
+            <span class="categoria">MOTOR</span>
+            <h3>Dominio total en el Gran Premio</h3>
+            <p>La escudería líder no da tregua y firma un doblete bajo la lluvia en un circuito accidentado.</p>
+            <a href="#" class="leer-mas">Leer noticia</a>
+          </div>
+        </article>
+        
         </div>
-      </article>
+    </section>
 
-      <article class="tarjeta">
-        <img src="https://images.unsplash.com/photo-1594470117722-de4b40bb4d7e?q=80&w=500" alt="Motor">
-        <div class="info">
-          <span class="categoria">MOTOR</span>
-          <h3>Dominio total en el Gran Premio</h3>
-          <p>La escudería líder no da tregua y firma un doblete bajo la lluvia en un circuito accidentado.</p>
-          <a href="#" class="leer-mas">Leer noticia</a>
+    <aside class="columna-derecha">
+      
+      <section class="widget-sidebar">
+        <h2 class="titulo-seccion">PRÓXIMOS PARTIDOS</h2>
+        <div class="contenedor-partidos">
+          
+          <div class="tarjeta-partido">
+            <div class="partido-info">
+              <span class="liga"><i class="fas fa-trophy" style="color: #e21b1b;"></i>Final Champions League</span>
+              <span class="fecha">30/05 - 21:00</span>
+            </div>
+            <div class="partido-equipos">
+              <div class="equipo equipo-local">
+                <img src="futbol/img/ligue1/psg.png" alt="PSG" class="escudo">
+                <span class="nombre-equipo">PSG</span>
+              </div>
+              <span class="vs">VS</span>
+              <div class="equipo equipo-visitante">
+                <span class="nombre-equipo">Arsenal</span>
+                <img src="futbol/img/premier/arsenal.png" alt="Arsenal" class="escudo">
+              </div>
+            </div>
+          </div>
+
+          <div class="tarjeta-partido">
+            <div class="partido-info">
+              <span class="liga"><i class="fas fa-running" style="color: #e21b1b;"></i>Final Europa League</span>
+              <span class="fecha">20/05 - 18:30</span>
+            </div>
+            <div class="partido-equipos">
+              <div class="equipo equipo-local">
+                <img src="futbol/img/bundesliga/freiburg.png" alt="Friburgo" class="escudo">
+                <span class="nombre-equipo">Friburgo</span>
+              </div>
+              <span class="vs">VS</span>
+              <div class="equipo equipo-visitante">
+                <span class="nombre-equipo">Aston Villa</span>
+                <img src="futbol/img/premier/astonvilla.png" alt="Aston Villa" class="escudo">
+              </div>
+            </div>
+          </div>
+          
         </div>
-      </article>
-    </div>
+      </section>
+
+      <section class="widget-sidebar">
+        <h2 class="titulo-seccion">ENCUESTA MSC</h2>
+        <div class="tarjeta-encuesta">
+          <h3>¿Quién ganará el Balón de Oro este año?</h3>
+          
+          <form id="formEncuesta" action="#" method="POST">
+            <label class="opcion-encuesta">
+              <input type="radio" name="balon_oro" value="vinicius">
+              <img src="https://assets.sorare.com/playerpicture/bfadcd16-02de-4e92-ae8e-851350d39b63/picture/squared-2a3e30035262328690852b0ab960765a.png" alt="Vinícius Jr." class="foto-jugador">
+              <span>Michael Olise</span>
+            </label>
+            
+            <label class="opcion-encuesta">
+              <input type="radio" name="balon_oro" value="mbappe">
+              <img src="https://www.ceroacero.es/img/jogadores/new/45/08/394508_kylian_mbappe_20260217195145.png" alt="Kylian Mbappé" class="foto-jugador">
+              <span>Kylian Mbappé</span>
+            </label>
+            
+            <label class="opcion-encuesta">
+              <input type="radio" name="balon_oro" value="haaland">
+              <img src="https://img.uefa.com/imgml/TP/players/1/2026/324x324/250016833.jpg" alt="Erling Haaland" class="foto-jugador">
+              <span>Harry Kane</span>
+            </label>
+
+            <label class="opcion-encuesta">
+              <input type="radio" name="balon_oro" value="yamal">
+              <img src="https://assets.laliga.com/squad/2025/t178/p593109/2048x2225/p593109_t178_2025_1_001_000.png" alt="Lamine Yamal" class="foto-jugador">
+              <span>Lamine Yamal</span>
+            </label>
+            
+            <button type="submit" class="btn-votar">Enviar voto</button>
+          </form>
+        </div>
+      </section>
+
+    </aside>
   </main>
 
   <footer>
