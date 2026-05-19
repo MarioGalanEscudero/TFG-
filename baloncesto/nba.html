@@ -8,12 +8,21 @@
   <link rel="stylesheet" href="../style.css">
 
   <style>
+    /* MODIFICADO: Aseguramos la disposición en paralelo de los bloques hijos */
     .contenido {
       display: flex;
-      flex-direction: column;
+      flex-direction: row; 
+      gap: 20px;
       width: 95%;
       max-width: 1400px;
       margin: 20px auto;
+      align-items: flex-start; 
+    }
+
+    /* NUEVA CLASE: Mantiene fijada la zona de tablas en el lado izquierdo */
+    .bloque-izquierdo {
+      width: 30%;
+      flex-shrink: 0;
     }
 
     /* Tabs */
@@ -67,8 +76,40 @@
       margin-right: 8px;
     }
 
+    /* MODIFICADO: Forzado a 3 columnas exactas a la derecha de la tabla */
+    .grid-noticias {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); 
+      gap: 25px;
+      flex: 1; 
+    }
+
     .win-cell { font-weight: bold; color: #2e7d32; }
     .loss-cell { font-weight: bold; color: #c62828; }
+
+    /* ==========================================================================
+   MANDATORIO PARA MÓVILES (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 992px) {
+  /* Pasamos de dos columnas a una sola fila vertical */
+  .contenido {
+    flex-direction: column !important;
+    gap: 30px;
+  }
+
+  /* El bloque de la tabla pasa a ocupar el 100% del ancho del móvil */
+  .bloque-izquierdo {
+    width: 100% !important;
+  }
+
+  /* Ajustamos las noticias para que no se estrujen de 3 en 3 */
+  .grid-noticias {
+    width: 100%;
+    /* En tablets se ponen de 2 en 2, en móviles de 1 en 1 */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+    gap: 20px;
+  }
+}
   </style>
 </head>
 <body>
@@ -95,43 +136,48 @@
   </nav>
 
   <div class="contenido">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="east">Conferencia Este</button>
-      <button class="tab-btn" data-tab="west">Conferencia Oeste</button>
+    
+    <div class="bloque-izquierdo">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="east">Conferencia Este</button>
+        <button class="tab-btn" data-tab="west">Conferencia Oeste</button>
+      </div>
+
+      <table id="tabla-east">
+        <thead>
+          <tr>
+            <th>Pos</th>
+            <th>Equipo</th>
+            <th>V</th>
+            <th>D</th>
+            <th>%</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+
+      <table id="tabla-west" style="display:none;">
+        <thead>
+          <tr>
+            <th>Pos</th>
+            <th>Equipo</th>
+            <th>V</th>
+            <th>D</th>
+            <th>%</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
     </div>
 
-    <table id="tabla-east">
-      <thead>
-        <tr>
-          <th>Pos</th>
-          <th>Equipo</th>
-          <th>V</th>
-          <th>D</th>
-          <th>%</th>
-        </tr>
-      </thead>
-      <tbody>
-        </tbody>
-    </table>
+    <div class="grid-noticias" id="noticias-container" data-competicion="8"></div>
 
-    <table id="tabla-west" style="display:none;">
-      <thead>
-        <tr>
-          <th>Pos</th>
-          <th>Equipo</th>
-          <th>V</th>
-          <th>D</th>
-          <th>%</th>
-        </tr>
-      </thead>
-      <tbody>
-        </tbody>
-    </table>
   </div>
 
   <script>
     const apiKey = "1fd0095b1165fd30c860872b709f5e5a";
-    // Usamos 2023 para asegurar que haya datos ahora mismo
     const season = "2023"; 
 
     function cargarClasificacion(conferencia, tablaId) {
@@ -145,7 +191,6 @@
         tbody.innerHTML = "";
 
         if (data.response && data.response.length > 0) {
-          // Ordenar por ranking
           const sorted = data.response.sort((a, b) => a.conference.rank - b.conference.rank);
           
           sorted.forEach(item => {
@@ -166,11 +211,9 @@
       .catch(err => console.error("Error:", err));
     }
 
-    // Cargar ambas tablas al iniciar
     cargarClasificacion("east", "tabla-east");
     cargarClasificacion("west", "tabla-west");
 
-    // Lógica de pestañas
     const buttons = document.querySelectorAll(".tab-btn");
     buttons.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -188,18 +231,39 @@
     });
   </script>
 
-  <!-- NOTICIAS -->
-    <div class="grid-noticias">
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('noticias-container');
+      const competicion = container.getAttribute('data-competicion');
 
-    </div>
-
-  </div>
+      fetch(`../php/getNoticias.php?competicion=${competicion}`)
+        .then(res => res.json())
+        .then(noticias => {
+          container.innerHTML = ""; // Limpieza por seguridad
+          noticias.forEach(n => {
+            const article = document.createElement('article');
+            article.className = 'tarjeta';
+            article.innerHTML = `
+            <a href="../php/noticia.php?id=${n.id}">
+              <img src="${n.imagen}" alt="${n.titulo}">
+              <div class="info">
+                <span class="categoria">${n.competicion}</span>
+                <h3>${n.titulo}</h3>
+                <p>${n.descripcion}</p>
+              </div>
+            </a>
+          `;
+            container.appendChild(article);
+          });
+        })
+        .catch(err => console.error("Error cargando noticias:", err));
+    });
+  </script>
 
   <footer>
     <p>MultiSport Connect - ACB</p>
   </footer>
 
-  <!-- Modal Login -->
   <div id="loginModal" class="modal">
     <div class="modal-content">
       <span class="close">&times;</span>
@@ -216,8 +280,6 @@
       </p>
     </div>
   </div>
-
-  
 
   <script src="../login.js"></script>
 </body>
