@@ -9,8 +9,10 @@
   <link rel="stylesheet" href="../style.css">
 
   <style>
+    /* MODIFICADO: row explícito para asegurar paralelo estricto */
     .contenido {
       display: flex;
+      flex-direction: row;
       gap: 20px;
       width: 95%;
       max-width: 1400px;
@@ -18,13 +20,19 @@
       align-items: flex-start;
     }
 
-    #tabla-clasificacion {
+    /* NUEVA CLASE: Agrupa la tabla a la izquierda para mantenerla alineada */
+    .bloque-izquierdo {
       width: 28%;
+      flex-shrink: 0;
+    }
+
+    /* Respetado el id original de tu tabla */
+    #tabla-clasificacion {
+      width: 100%; /* Se adapta al 28% de su contenedor padre */
       border-collapse: collapse;
       font-size: 13px;
       table-layout: fixed;
       margin: 0;
-      flex-shrink: 0;
     }
 
     #tabla-clasificacion th,
@@ -59,12 +67,37 @@
       margin-right: 5px;
     }
 
+    /* MODIFICADO: Forzado a 3 columnas a la derecha ocupando el resto del espacio */
     .grid-noticias {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 25px;
       flex: 1;
     }
+
+    /* ==========================================================================
+   MANDATORIO PARA MÓVILES (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 992px) {
+  /* Pasamos de dos columnas a una sola fila vertical */
+  .contenido {
+    flex-direction: column !important;
+    gap: 30px;
+  }
+
+  /* El bloque de la tabla pasa a ocupar el 100% del ancho del móvil */
+  .bloque-izquierdo {
+    width: 100% !important;
+  }
+
+  /* Ajustamos las noticias para que no se estrujen de 3 en 3 */
+  .grid-noticias {
+    width: 100%;
+    /* En tablets se ponen de 2 en 2, en móviles de 1 en 1 */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+    gap: 20px;
+  }
+}
   </style>
 </head>
 
@@ -74,10 +107,8 @@
     <div class="logo">MSC</div>
     <h1><a href="../index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
     <div class="auth">
-      <!-- Botón login -->
       <a href="#" id="loginBtn"><i class="fas fa-user-circle"></i> Iniciar sesión</a>
 
-      <!-- Menú de usuario -->
       <div id="userMenu" class="user-menu" style="display:none">
         <span id="userName"><i class="fas fa-user"></i> Usuario</span>
         <div class="dropdown">
@@ -97,20 +128,20 @@
 
   <div class="contenido">
 
-    <!-- TABLA ACB -->
-    <table id="tabla-clasificacion">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Equipo</th>
-          <th>PJ</th>
-          <th>W</th>
-          <th>L</th>
-          <th>PA</th> <!-- PF eliminado -->
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+    <div class="bloque-izquierdo">
+      <table id="tabla-clasificacion">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Equipo</th>
+            <th>PJ</th>
+            <th>W</th>
+            <th>L</th>
+            <th>PA</th> </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
 
     <script>
       const apiKey = "1fd0095b1165fd30c860872b709f5e5a";
@@ -147,8 +178,7 @@
           <td>${team.games.played}</td>
           <td>${team.games.win.total}</td>
           <td>${team.games.lose.total}</td>
-          <td>${team.points.against}</td> <!-- PF eliminado -->
-        `;
+          <td>${team.points.against}</td> `;
 
             tbody.appendChild(fila);
           });
@@ -157,10 +187,38 @@
         .catch(error => console.log("Error cargando ACB:", error));
     </script>
 
-    <!-- NOTICIAS -->
-    <div class="grid-noticias">
+    <div class="grid-noticias" id="noticias-container" data-competicion="10">
 
     </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('noticias-container');
+        const competicion = container.getAttribute('data-competicion');
+
+        fetch(`../php/getNoticias.php?competicion=${competicion}`)
+          .then(res => res.json())
+          .then(noticias => {
+            container.innerHTML = ""; // Limpieza por seguridad
+            noticias.forEach(n => {
+              const article = document.createElement('article');
+              article.className = 'tarjeta';
+              article.innerHTML = `
+                <a href="../php/noticia.php?id=${n.id}">
+                  <img src="${n.imagen}" alt="${n.titulo}">
+                  <div class="info">
+                    <span class="categoria">${n.competicion}</span>
+                    <h3>${n.titulo}</h3>
+                    <p>${n.descripcion}</p>
+                  </div>
+                </a>
+              `;
+              container.appendChild(article);
+            });
+          })
+          .catch(err => console.error("Error cargando noticias:", err));
+      });
+    </script>
 
   </div>
 
@@ -168,7 +226,6 @@
     <p>MultiSport Connect - ACB</p>
   </footer>
 
-  <!-- Modal Login -->
   <div id="loginModal" class="modal">
     <div class="modal-content">
       <span class="close">&times;</span>
