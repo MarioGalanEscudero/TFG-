@@ -7,9 +7,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="preload" href="../style.css" as="style">
   <link rel="stylesheet" href="../style.css">
-  <!-- <style>
+  
+  <style>
+    /* MODIFICADO: row explícito para asegurar paralelo estricto */
     .contenido {
       display: flex;
+      flex-direction: row;
       gap: 20px;
       width: 95%;
       max-width: 1400px;
@@ -17,11 +20,17 @@
       align-items: flex-start;
     }
 
-    #tabla-indycar {
+    /* NUEVA CLASE: Mantiene fijada la zona de la tabla a la izquierda */
+    .bloque-izquierdo {
       width: 28%;
+      flex-shrink: 0;
+    }
+
+    /* Respetado el id original de tu tabla de IndyCar (ahora al 100% de su bloque) */
+    #tabla-indycar {
+      width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      flex-shrink: 0;
     }
 
     #tabla-indycar th,
@@ -49,7 +58,39 @@
     .pos1 { background-color: #ffd70033; } /* oro */
     .pos2 { background-color: #c0c0c033; } /* plata */
     .pos3 { background-color: #cd7f3233; } /* bronce */
-  </style> -->
+
+    /* MODIFICADO: Grid forzado a 3 columnas a la derecha ocupando el resto del espacio */
+    .grid-noticias {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+   MANDATORIO PARA MÓVILES (RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 992px) {
+  /* Pasamos de dos columnas a una sola fila vertical */
+  .contenido {
+    flex-direction: column !important;
+    gap: 30px;
+  }
+
+  /* El bloque de la tabla pasa a ocupar el 100% del ancho del móvil */
+  .bloque-izquierdo {
+    width: 100% !important;
+  }
+
+  /* Ajustamos las noticias para que no se estrujen de 3 en 3 */
+  .grid-noticias {
+    width: 100%;
+    /* En tablets se ponen de 2 en 2, en móviles de 1 en 1 */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+    gap: 20px;
+  }
+}
+  </style>
 </head>
 
 <body>
@@ -57,9 +98,7 @@
     <div class="logo">MSC</div>
     <h1><a href="../index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
     <div class="auth">
-      <!-- Botón login -->
       <a href="#" id="loginBtn"><i class="fas fa-user-circle"></i> Iniciar sesión</a>
-      <!-- Menú de usuario -->
       <div id="userMenu" class="user-menu" style="display:none">
         <span id="userName"><i class="fas fa-user"></i> Usuario</span>
         <div class="dropdown">
@@ -79,75 +118,108 @@
   </nav>
 
   <div class="contenido">
-    <!-- TABLA INDYCAR -->
-    <!-- <table id="tabla-indycar">
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Piloto</th>
-        <th>Puntos</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="pos1">
-        <td>1</td>
-        <td>Álex Palou</td>
-        <td><strong>550</strong></td>
-      </tr>
-      <tr class="pos2">
-        <td>2</td>
-        <td>Scott Dixon</td>
-        <td><strong>495</strong></td>
-      </tr>
-      <tr class="pos3">
-        <td>3</td>
-        <td>Josef Newgarden</td>
-        <td><strong>470</strong></td>
-      </tr>
-      <tr>
-        <td>4</td>
-        <td>Pato O'Ward</td>
-        <td><strong>430</strong></td>
-      </tr>
-      <tr>
-        <td>5</td>
-        <td>Will Power</td>
-        <td><strong>410</strong></td>
-      </tr>
-      <tr>
-        <td>6</td>
-        <td>Marcus Ericsson</td>
-        <td><strong>385</strong></td>
-      </tr>
-      <tr>
-        <td>7</td>
-        <td>Colton Herta</td>
-        <td><strong>360</strong></td>
-      </tr>
-      <tr>
-        <td>8</td>
-        <td>Alexander Rossi</td>
-        <td><strong>330</strong></td>
-      </tr>
-      <tr>
-        <td>9</td>
-        <td>Romain Grosjean</td>
-        <td><strong>310</strong></td>
-      </tr>
-      <tr>
-        <td>10</td>
-        <td>Felix Rosenqvist</td>
-        <td><strong>295</strong></td>
-      </tr>
-    </tbody>
-  </table> -->
+    
+    <div class="bloque-izquierdo">
+      <table id="tabla-indycar">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Piloto</th>
+            <th>Puntos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="pos1">
+            <td>1</td>
+            <td>Álex Palou</td>
+            <td><strong>550</strong></td>
+          </tr>
+          <tr class="pos2">
+            <td>2</td>
+            <td>Scott Dixon</td>
+            <td><strong>495</strong></td>
+          </tr>
+          <tr class="pos3">
+            <td>3</td>
+            <td>Josef Newgarden</td>
+            <td><strong>470</strong></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Pato O'Ward</td>
+            <td><strong>430</strong></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Will Power</td>
+            <td><strong>410</strong></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Marcus Ericsson</td>
+            <td><strong>385</strong></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Colton Herta</td>
+            <td><strong>360</strong></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Alexander Rossi</td>
+            <td><strong>330</strong></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Romain Grosjean</td>
+            <td><strong>310</strong></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Felix Rosenqvist</td>
+            <td><strong>295</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-noticias" id="noticias-container" data-competicion="17"></div>
+
   </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('noticias-container');
+      const competicion = container.getAttribute('data-competicion');
+
+      fetch(`../php/getNoticias.php?competicion=${competicion}`)
+        .then(res => res.json())
+        .then(noticias => {
+          container.innerHTML = ""; // Limpieza preventiva
+          noticias.forEach(n => {
+            const article = document.createElement('article');
+            article.className = 'tarjeta';
+            article.innerHTML = `
+              <a href="../php/noticia.php?id=${n.id}">
+                <img src="${n.imagen}" alt="${n.titulo}">
+                <div class="info">
+                  <span class="categoria">${n.competicion}</span>
+                  <h3>${n.titulo}</h3>
+                  <p>${n.descripcion}</p>
+                </div>
+              </a>
+            `;
+            container.appendChild(article);
+          });
+        })
+        .catch(err => console.error("Error cargando noticias:", err));
+    });
+  </script>
 
   <footer>
     <p>MultiSport Connect - Motor</p>
   </footer>
 
-  <!-- MODAL LOGIN -->
   <div id="loginModal" class="modal">
     <div class="modal-content">
       <span class="close">&times;</span>
