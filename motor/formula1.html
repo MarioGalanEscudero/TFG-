@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <title>Fórmula 1 - MultiSport Connect</title>
@@ -8,10 +9,9 @@
   <link rel="stylesheet" href="../style.css">
 
   <style>
-    /* MODIFICADO: Cambiado column por row y alineación arriba */
     .contenido {
       display: flex;
-      flex-direction: row;   
+      flex-direction: row;
       gap: 20px;
       width: 95%;
       max-width: 1400px;
@@ -19,16 +19,14 @@
       align-items: flex-start;
     }
 
-    /* NUEVA CLASE: Mantiene anclado el bloque de clasificaciones a la izquierda */
     .bloque-izquierdo {
       width: 32%;
       flex-shrink: 0;
     }
 
-    /* Tabs */
     .tabs {
       width: 100%;
-      margin-bottom: 0px; 
+      margin-bottom: 0px;
     }
 
     .tab-btn {
@@ -46,23 +44,26 @@
     }
 
     table {
-      width: 100%; /* Ahora se adapta al ancho de .bloque-izquierdo */
+      width: 100%;
       min-width: unset;
       border-collapse: collapse;
       font-size: 11px;
       font-family: sans-serif;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
 
-    th, td {
+    th,
+    td {
       padding: 2px 8px;
       text-align: left;
       border-bottom: 1px solid #eee;
       white-space: nowrap;
     }
 
-    th:first-child, td:first-child,
-    th:last-child, td:last-child {
+    th:first-child,
+    td:first-child,
+    th:last-child,
+    td:last-child {
       text-align: center;
       padding: 2px 5px;
     }
@@ -85,10 +86,15 @@
       font-size: 12px;
     }
 
-    thead { background: #f4f4f4; }
-    tbody tr:nth-child(even) { background: #fafafa; }
+    thead {
+      background: #f4f4f4;
+    }
 
-    /* MODIFICADO: Grid para renderizar las noticias de 3 en 3 a la derecha */
+    tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+
     .grid-noticias {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -96,31 +102,26 @@
       flex: 1;
     }
 
-    /* ==========================================================================
-   MANDATORIO PARA MÓVILES (RESPONSIVE)
-   ========================================================================== */
-@media (max-width: 992px) {
-  /* Pasamos de dos columnas a una sola fila vertical */
-  .contenido {
-    flex-direction: column !important;
-    gap: 30px;
-  }
+    @media (max-width: 992px) {
+      .contenido {
+        flex-direction: column !important;
+        gap: 30px;
+      }
 
-  /* El bloque de la tabla pasa a ocupar el 100% del ancho del móvil */
-  .bloque-izquierdo {
-    width: 100% !important;
-  }
 
-  /* Ajustamos las noticias para que no se estrujen de 3 en 3 */
-  .grid-noticias {
-    width: 100%;
-    /* En tablets se ponen de 2 en 2, en móviles de 1 en 1 */
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
-    gap: 20px;
-  }
-}
+      .bloque-izquierdo {
+        width: 100% !important;
+      }
+
+      .grid-noticias {
+        width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+        gap: 20px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <header>
     <div class="logo">MSC</div>
@@ -183,7 +184,7 @@
   </div>
 
   <script>
-    const apiKey = "1fd0095b1165fd30c860872b709f5e5a";
+    const apiKey = "dfc404f3c70f621b8875635de38c1aa0";
     const season = "2024";
 
     // 🏎️ Tabla de PILOTOS
@@ -191,48 +192,48 @@
       method: "GET",
       headers: { "x-apisports-key": apiKey }
     })
-    .then(res => res.json())
-    .then(data => {
-      const tbody = document.querySelector("#tabla-pilotos tbody");
-      tbody.innerHTML = "";
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.querySelector("#tabla-pilotos tbody");
+        tbody.innerHTML = "";
 
-      if (data.response && Array.isArray(data.response)) {
-        data.response.forEach(p => {
-          const row = document.createElement("tr");
-          row.innerHTML = `
+        if (data.response && Array.isArray(data.response)) {
+          data.response.forEach(p => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
             <td>${p.position}</td>
             <td><img src="${p.driver.image}" alt="${p.driver.name}"> ${p.driver.name}</td>
             <td>${p.team.name}</td>
             <td><strong>${p.points}</strong></td>
             <td>${p.wins}</td>
           `;
-          tbody.appendChild(row);
-        });
-      }
-    });
+            tbody.appendChild(row);
+          });
+        }
+      });
 
     // 🏁 Tabla de EQUIPOS
     fetch(`https://v1.formula-1.api-sports.io/rankings/teams?season=${season}`, {
       method: "GET",
       headers: { "x-apisports-key": apiKey }
     })
-    .then(res => res.json())
-    .then(data => {
-      const tbody = document.querySelector("#tabla-equipos tbody");
-      tbody.innerHTML = "";
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.querySelector("#tabla-equipos tbody");
+        tbody.innerHTML = "";
 
-      if (data.response && Array.isArray(data.response)) {
-        data.response.forEach(teamObj => {
-          const row = document.createElement("tr");
-          row.innerHTML = `
+        if (data.response && Array.isArray(data.response)) {
+          data.response.forEach(teamObj => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
             <td>${teamObj.position}</td>
             <td><img src="${teamObj.team.logo}" alt="${teamObj.team.name}"> ${teamObj.team.name}</td>
             <td><strong>${teamObj.points}</strong></td>
           `;
-          tbody.appendChild(row);
-        });
-      }
-    });
+            tbody.appendChild(row);
+          });
+        }
+      });
 
     // 🔁 CAMBIO ENTRE PILOTOS Y EQUIPOS
     const tabButtons = document.querySelectorAll(".tab-btn");
@@ -263,7 +264,7 @@
       fetch(`../php/getNoticias.php?competicion=${competicion}`)
         .then(res => res.json())
         .then(noticias => {
-          container.innerHTML = ""; // Limpieza preventiva
+          container.innerHTML = "";
           noticias.forEach(n => {
             const article = document.createElement('article');
             article.className = 'tarjeta';
@@ -285,7 +286,23 @@
   </script>
 
   <footer>
-    <p>MultiSport Connect - Motor</p>
+    <p>© 2026 MultiSport Connect</p>
+    <p>Noticias deportivas | Resultados | Clasificaciones | <a href="mailto:multisportconnect2026@gmail.com"
+        style="color: inherit; text-decoration: none; font-weight: bold;">Contacto</a></p>
+    <div class="social-footer">
+      <span class="social-text">Síguenos en</span>
+
+      <div class="social-icons">
+        <a href="https://x.com/MultiSportTFG" target="_blank" rel="noopener noreferrer"><img src="../img/rrss/x.png"
+            alt="X"></a>
+        <a href="https://www.instagram.com/multisportconnect2026/" target="_blank" rel="noopener noreferrer"><img
+            src="../img/rrss/instagram.png" alt="Instagram"></a>
+        <a href="https://www.tiktok.com/@multisportconnecttfg" target="_blank" rel="noopener noreferrer"><img
+            src="../img/rrss/tiktok.png" alt="TikTok"></a>
+        <a href="https://www.youtube.com/@MultisportConnect" target="_blank" rel="noopener noreferrer"><img
+            src="../img/rrss/youtube.png" alt="YouTube"></a>
+      </div>
+    </div>
   </footer>
 
   <div id="loginModal" class="modal">
@@ -304,11 +321,8 @@
       </p>
     </div>
   </div>
-  
+
   <script src="../login.js"></script>
 </body>
+
 </html>
-
-
-
-
