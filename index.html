@@ -14,9 +14,7 @@
     <div class="logo">MSC</div>
     <h1><a href="index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
     <div class="auth">
-      <!-- Botón login -->
       <a href="#" id="loginBtn"><i class="fas fa-user-circle"></i> Iniciar sesión</a>
-      <!-- Menú de usuario -->
       <div id="userMenu" class="user-menu" style="display:none">
         <span id="userName"><i class="fas fa-user"></i> Usuario</span>
         <div class="dropdown">
@@ -40,42 +38,37 @@
 
   <main class="contenido principal-dos-columnas">
     
-    <section class="columna-izquierda">
-      <h2 class="titulo-seccion">ÚLTIMAS NOTICIAS</h2>
-      
-      <div class="grid-noticias">
-        <article class="tarjeta">
-          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=500" alt="Futbol">
-          <div class="info">
-            <span class="categoria">FÚTBOL</span>
-            <h3>El mercado de fichajes se rompe: sorpresa de última hora</h3>
-            <p>Un giro inesperado en las negociaciones cambia el destino del delantero estrella de la temporada...</p>
-            <a href="#" class="leer-mas">Leer noticia</a>
-          </div>
-        </article>
+    <div class="grid-noticias" id="noticias-container"></div>
 
-        <article class="tarjeta">
-          <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=500" alt="Baloncesto">
-          <div class="info">
-            <span class="categoria">BALONCESTO</span>
-            <h3>Final de infarto en la liga nacional</h3>
-            <p>Un triple en el último segundo decide el campeón tras tres prórrogas históricas.</p>
-            <a href="#" class="leer-mas">Leer noticia</a>
-          </div>
-        </article>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('noticias-container');
 
-        <article class="tarjeta">
-          <img src="https://i.blogs.es/97e463/formula-1-autonomo/500_333.jpeg" alt="Motor">
-          <div class="info">
-            <span class="categoria">MOTOR</span>
-            <h3>Dominio total en el Gran Premio</h3>
-            <p>La escudería líder no da tregua y firma un doblete bajo la lluvia en un circuito accidentado.</p>
-            <a href="#" class="leer-mas">Leer noticia</a>
-          </div>
-        </article>
-        
-        </div>
-    </section>
+        fetch('php/getNoticias.php')
+          .then(res => res.json())
+          .then(noticias => {
+            container.innerHTML = '';
+            
+            // MAXIMO 9 NOTICIAS
+            noticias.slice(0, 9).forEach(n => {
+              const article = document.createElement('article');
+              article.className = 'tarjeta';
+              article.innerHTML = `
+                <a href="php/noticia.php?id=${n.id}">
+                  <img src="${n.imagen}" alt="${n.titulo}">
+                  <div class="info">
+                    <span class="categoria">${n.competicion}</span>
+                    <h3>${n.titulo}</h3>
+                    <p>${n.descripcion}</p>
+                  </div>
+                </a>
+              `;
+              container.appendChild(article);
+            });
+          })
+          .catch(err => console.error("Error cargando noticias en el index:", err));
+      });
+    </script>
 
     <aside class="columna-derecha">
       
@@ -162,8 +155,7 @@
 
   <footer>
     <p>© 2026 MultiSport Connect</p>
-    <p>Noticias deportivas | Resultados | Clasificaciones | Contacto</p>
-
+    <p>Noticias deportivas | Resultados | Clasificaciones | <a href="mailto:multisportconnect2026@gmail.com" style="color: inherit; text-decoration: none; font-weight: bold;">Contacto</a></p>
     <div class="social-footer">
       <span class="social-text">Síguenos en</span>
 
@@ -177,10 +169,8 @@
             alt="YouTube"></a>
       </div>
     </div>
-
   </footer>
 
-  <!-- MODAL LOGIN -->
   <div id="loginModal" class="modal">
     <div class="modal-content">
 

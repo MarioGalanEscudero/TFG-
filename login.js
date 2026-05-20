@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const usuarioActivo = localStorage.getItem("usuario");
     const rol = localStorage.getItem("rol");
 
-    // Limpieza automática si hay datos corruptos de pruebas anteriores
     if (usuarioActivo && usuarioActivo.includes("{")) {
         localStorage.clear();
         location.reload();
