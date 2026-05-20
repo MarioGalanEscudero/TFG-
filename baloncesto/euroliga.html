@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="../style.css">
 
   <style>
-    /* MODIFICADO: row explícito para asegurar paralelo estricto */
     .contenido {
       display: flex;
       flex-direction: row;
@@ -20,15 +19,13 @@
       align-items: flex-start;
     }
 
-    /* NUEVA CLASE: Agrupa la tabla a la izquierda para que no se desplace */
     .bloque-izquierdo {
       width: 28%;
       flex-shrink: 0;
     }
 
-    /* Respetado el id original de tu tabla */
     #tabla-clasificacion {
-      width: 100%; /* Ahora se adapta al 28% asignado a su contenedor padre */
+      width: 100%;
       border-collapse: collapse;
       font-size: 13px;
       table-layout: fixed;
@@ -67,7 +64,6 @@
       margin-right: 5px;
     }
 
-    /* MODIFICADO: Forzado a 3 columnas a la derecha ocupando el resto del espacio */
     .grid-noticias {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -75,29 +71,23 @@
       flex: 1;
     }
 
-    /* ==========================================================================
-   MANDATORIO PARA MÓVILES (RESPONSIVE)
-   ========================================================================== */
-@media (max-width: 992px) {
-  /* Pasamos de dos columnas a una sola fila vertical */
-  .contenido {
-    flex-direction: column !important;
-    gap: 30px;
-  }
 
-  /* El bloque de la tabla pasa a ocupar el 100% del ancho del móvil */
-  .bloque-izquierdo {
-    width: 100% !important;
-  }
+    @media (max-width: 992px) {
+      .contenido {
+        flex-direction: column !important;
+        gap: 30px;
+      }
 
-  /* Ajustamos las noticias para que no se estrujen de 3 en 3 */
-  .grid-noticias {
-    width: 100%;
-    /* En tablets se ponen de 2 en 2, en móviles de 1 en 1 */
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
-    gap: 20px;
-  }
-}
+      .bloque-izquierdo {
+        width: 100% !important;
+      }
+
+      .grid-noticias {
+        width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+        gap: 20px;
+      }
+    }
   </style>
 </head>
 
@@ -136,14 +126,15 @@
             <th>PJ</th>
             <th>W</th>
             <th>L</th>
-            <th>PA</th> </tr>
+            <th>PA</th>
+          </tr>
         </thead>
         <tbody></tbody>
       </table>
     </div>
 
     <script>
-      const apiKey = "1fd0095b1165fd30c860872b709f5e5a";
+      const apiKey = "dfc404f3c70f621b8875635de38c1aa0";
 
       fetch("https://v1.basketball.api-sports.io/standings?league=120&season=2024", {
         method: "GET",
@@ -161,7 +152,7 @@
 
             const fila = document.createElement("tr");
 
-            // Colores Euroliga
+            // Colores
             if (team.position <= 6) {
               fila.style.backgroundColor = "#bfe3c0"; // Playoffs directos
             } else if (team.position <= 10) {
@@ -196,7 +187,7 @@
         fetch(`../php/getNoticias.php?competicion=${competicion}`)
           .then(res => res.json())
           .then(noticias => {
-            container.innerHTML = ""; // Limpieza de seguridad
+            container.innerHTML = "";
             noticias.forEach(n => {
               const article = document.createElement('article');
               article.className = 'tarjeta';
@@ -220,7 +211,23 @@
   </div>
 
   <footer>
-    <p>MultiSport Connect - Euroliga</p>
+    <p>© 2026 MultiSport Connect</p>
+    <p>Noticias deportivas | Resultados | Clasificaciones | <a href="mailto:multisportconnect2026@gmail.com"
+        style="color: inherit; text-decoration: none; font-weight: bold;">Contacto</a></p>
+    <div class="social-footer">
+      <span class="social-text">Síguenos en</span>
+
+      <div class="social-icons">
+        <a href="https://x.com/MultiSportTFG" target="_blank" rel="noopener noreferrer"><img src="../img/rrss/x.png"
+            alt="X"></a>
+        <a href="https://www.instagram.com/multisportconnect2026/" target="_blank" rel="noopener noreferrer"><img
+            src="../img/rrss/instagram.png" alt="Instagram"></a>
+        <a href="https://www.tiktok.com/@multisportconnecttfg" target="_blank" rel="noopener noreferrer"><img
+            src="../img/rrss/tiktok.png" alt="TikTok"></a>
+        <a href="https://www.youtube.com/@MultisportConnect" target="_blank" rel="noopener noreferrer"><img
+            src="../img/rrss/youtube.png" alt="YouTube"></a>
+      </div>
+    </div>
   </footer>
 
   <div id="loginModal" class="modal">
