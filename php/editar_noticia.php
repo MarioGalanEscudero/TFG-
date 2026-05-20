@@ -2,13 +2,13 @@
 session_start();
 include "conexion.php";
 
-// 1. SEGURIDAD: Solo admin
+// SEGURIDAD
 if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'admin') {
     header("Location: ../index.html");
     exit();
 }
 
-// 2. OBTENER LA NOTICIA: Sacamos el ID de la URL y buscamos sus datos
+// OBTENER LA NOTICIA: 
 if (!isset($_GET['id'])) {
     header("Location: ../admin_noticias.php");
     exit();
@@ -23,13 +23,12 @@ if (!$n) {
     die("La noticia no existe.");
 }
 
-// 3. LÓGICA DE ACTUALIZACIÓN: Se ejecuta al pulsar "Guardar Cambios"
+// LÓGICA DE ACTUALIZACIÓN
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $titulo = $_POST['titulo'];
     $descripcion = $_POST['descripcion'];
     $contenido = $_POST['contenido'];
     $competicion_id = $_POST['competicion_id'];
-    // La imagen es opcional: si no pones nada, se queda la que estaba
     $imagen_input = $_POST['imagen'];
     $imagen_final = !empty($imagen_input) ? "img/" . $imagen_input : $n['imagen'];
 
@@ -45,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 
-// 4. CONSULTA DINÁMICA: Para el desplegable de competiciones
+// CONSULTA
 $query_comp = "SELECT id, nombre FROM competiciones ORDER BY nombre ASC";
 $result_comp = $conn->query($query_comp);
 ?>

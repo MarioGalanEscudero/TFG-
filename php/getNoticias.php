@@ -34,7 +34,7 @@ else {
 
 $result = mysqli_query($conn, $sql);
 
-// Si falla la consulta mostrar el error
+// Si falla muestra el error
 if (!$result) {
     die("Error en la consulta SQL: " . mysqli_error($conn));
 }

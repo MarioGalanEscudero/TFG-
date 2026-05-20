@@ -2,13 +2,13 @@
 session_start();
 include "conexion.php";
 
-// 1. SEGURIDAD: Solo admin puede entrar
+// SEGURIDAD
 if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'admin') {
     header("Location: ../index.html");
     exit();
 }
 
-// 2. LÓGICA DE GUARDADO: Se ejecuta al pulsar "Publicar Noticia"
+//  LÓGICA DE GUARDADO
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $titulo = $_POST['titulo'];
     $descripcion = $_POST['descripcion'];
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 
-// 3. CONSULTA DINÁMICA: Traer todas las competiciones de la DB
+// CONSULTA
 $query_competiciones = "SELECT id, nombre FROM competiciones ORDER BY nombre ASC";
 $result_competiciones = $conn->query($query_competiciones);
 ?>

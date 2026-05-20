@@ -27,7 +27,7 @@ if (!$noticia) {
 <link rel="stylesheet" href="../style.css">
 
 <style>
-/* ===== BOTÓN VOLVER ===== */
+/*  BOTÓN VOLVER */
 .breadcrumb {
   max-width: 800px;
   margin: 30px auto 0 auto;
@@ -45,7 +45,7 @@ if (!$noticia) {
   color: #000;
 }
 
-/* ===== NOTICIA ===== */
+/*  NOTICIA  */
 .noticia-completa {
   max-width: 800px;
   margin: 20px auto 50px auto;
@@ -68,7 +68,6 @@ if (!$noticia) {
   border-radius: 6px;
 }
 
-/* Agrupamos los estilos de párrafos para limpiar código */
 .noticia-completa p, 
 .contenido-noticia p {
   margin-bottom: 15px;
@@ -76,11 +75,11 @@ if (!$noticia) {
   font-size: 16px;
 }
 
-/* ===== SECCIÓN COMENTARIOS (BOTÓN DESPLEGABLE) ===== */
+/* COMENTARIOS  */
 .comentarios-toggle {
   max-width: 800px;
   margin: 20px auto;
-  background: #1a1a1a; /* Negro MSC */
+  background: #1a1a1a;
   color: white;
   padding: 15px 25px;
   border-radius: 8px;
@@ -89,7 +88,7 @@ if (!$noticia) {
   align-items: center;
   cursor: pointer;
   transition: 0.3s;
-  border-left: 5px solid #e21b1b; /* Detalle rojo MSC */
+  border-left: 5px solid #e21b1b;
 }
 
 .comentarios-toggle:hover {
@@ -100,12 +99,10 @@ if (!$noticia) {
   transition: transform 0.3s ease;
 }
 
-/* Girar flecha cuando esté abierto */
 .comentarios-toggle.abierto #flechaComentarios {
   transform: rotate(180deg);
 }
 
-/* Contenedor de la lista (Limpio y unido al botón) */
 .contenedor-comentarios {
     max-width: 800px;
     margin: -10px auto 50px auto;
@@ -152,7 +149,7 @@ if (!$noticia) {
   background: #b11515;
 }
 
-/* Estilo de cada comentario individual */
+/* Estilo de cada comentario */
 .comentario {
   background: white;
   padding: 15px;
@@ -176,10 +173,10 @@ if (!$noticia) {
   color: #888;
 }
 
-/* Estilo para el aviso de "Debes iniciar sesión" */
+/* aviso inicio sesión" */
 #aviso-login-comentario {
-    background-color: #fff4f4; /* Un rojo muy suave de fondo */
-    border: 1px dashed #e21b1b; /* Borde discontinuo rojo */
+    background-color: #fff4f4;
+    border: 1px dashed #e21b1b;
     padding: 20px;
     text-align: center;
     border-radius: 8px;
@@ -210,7 +207,6 @@ footer {
   margin-top: auto;
 }
 
-/* ===== ANIMACIÓN ===== */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -315,10 +311,21 @@ footer {
 </main>
 
 <footer>
-  <p>MultiSport Connect - Fútbol</p>
+    <p>© 2026 MultiSport Connect</p>
+    <p>Noticias deportivas | Resultados | Clasificaciones | <a href="mailto:multisportconnect2026@gmail.com" style="color: inherit; text-decoration: none; font-weight: bold;">Contacto</a></p>
+    <div class="social-footer">
+      <span class="social-text">Síguenos en</span>
+
+      <div class="social-icons">
+        <a href="https://x.com/MultiSportTFG" target="_blank" rel="noopener noreferrer"><img src="../img/rrss/x.png" alt="X"></a>
+        <a href="https://www.instagram.com/multisportconnect2026/" target="_blank" rel="noopener noreferrer"><img src="../img/rrss/instagram.png" alt="Instagram"></a>
+        <a href="https://www.tiktok.com/@multisportconnecttfg" target="_blank" rel="noopener noreferrer"><img src="../img/rrss/tiktok.png" alt="TikTok"></a>
+        <a href="https://www.youtube.com/@MultisportConnect" target="_blank" rel="noopener noreferrer"><img src="../img/rrss/youtube.png" alt="YouTube"></a>
+      </div>
+    </div>
 </footer>
 
-<!-- Modal Login -->
+<!-- Modal -->
 <div id="loginModal" class="modal">
   <div class="modal-content">
     <span class="close">&times;</span>
@@ -342,10 +349,9 @@ document.getElementById('toggleComentarios')?.addEventListener('click', function
     const seccion = document.getElementById('seccionComentarios');
     const toggle = this;
 
-    // Sistema clásico de interruptor
     if (seccion.style.display === "none" || seccion.style.display === "") {
         seccion.style.display = "block";
-        toggle.classList.add('abierto'); // Esto hace que la flecha gire
+        toggle.classList.add('abierto');
     } else {
         seccion.style.display = "none";
         toggle.classList.remove('abierto');
