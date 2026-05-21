@@ -11,6 +11,7 @@
   <style>
     .contenido {
       display: flex;
+      flex-direction: row;
       gap: 20px;
       width: 95%;
       max-width: 1400px;
@@ -18,13 +19,17 @@
       align-items: flex-start;
     }
 
-    #tabla-clasificacion {
+    .bloque-izquierdo {
       width: 28%;
+      flex-shrink: 0;
+    }
+
+    #tabla-clasificacion {
+      width: 100%;
       border-collapse: collapse;
       font-size: 13px;
       table-layout: fixed;
       margin: 0;
-      flex-shrink: 0;
     }
 
     #tabla-clasificacion th,
@@ -86,16 +91,39 @@
     /* Noticias */
     .grid-noticias {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 25px;
       flex: 1;
+    }
+
+    @media (max-width: 992px) {
+      .contenido {
+        flex-direction: column !important;
+        gap: 30px;
+      }
+
+      .bloque-izquierdo {
+        width: 100% !important;
+      }
+
+      .grid-noticias {
+        width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+        gap: 20px;
+      }
     }
   </style>
 </head>
 
 <body>
   <header>
-    <div class="logo">MSC</div>
+    <button class="menu-toggle" id="mobileMenuBtn" title="Abrir menú de navegación">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="logo">
+      <a href="../index.html" style="color: inherit; text-decoration: none;">MSC</a>
+    </div>
     <h1><a href="../index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
     <div class="auth">
       <!-- Botón login -->
@@ -104,6 +132,8 @@
       <div id="userMenu" class="user-menu" style="display:none">
         <span id="userName"><i class="fas fa-user"></i> Usuario</span>
         <div class="dropdown">
+          <a href="../admin_noticias.php" class="dropdown-btn solo-admin" style="text-decoration:none; color:#e21b1b; border-bottom:1px solid #eee; 
+                text-align: left; box-sizing: border-box; width: 100%; font-family: inherit;">Panel Admin</a>
           <button id="logoutBtn" class="dropdown-btn">Cerrar sesión</button>
         </div>
       </div>
@@ -123,74 +153,74 @@
   </nav>
 
   <div class="contenido">
-    <!-- TABLA -->
-    <table id="tabla-clasificacion">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Equipo</th>
-          <th>PJ</th>
-          <th>W</th>
-          <th>L</th>
-          <th>DG</th>
-          <th>Pts</th>
-        </tr>
-      </thead>
-      <tbody>
-        <script>
-          const apiKey = "d73a73ff7e2b880d222df16af767fcf7";
+    <div class="bloque-izquierdo">
+      <table id="tabla-clasificacion">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Equipo</th>
+            <th>PJ</th>
+            <th>W</th>
+            <th>L</th>
+            <th>DG</th>
+            <th>Pts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <script>
+            const apiKey = "d73a73ff7e2b880d222df16af767fcf7";
 
-          fetch("https://v3.football.api-sports.io/standings?league=61&season=2024", {
-            headers: { "x-apisports-key": apiKey }
-          })
-            .then(res => res.json())
-            .then(data => {
-              const equipos = data.response[0].league.standings[0];
-              const tbody = document.querySelector("#tabla-clasificacion tbody");
-
-              equipos.forEach(e => {
-                const fila = document.createElement("tr");
-
-                // color según la posición
-                let color = "";
-                const rank = e.rank;
-
-                if (rank <= 4) {
-                  color = "#aecbfa"; // Champions
-                }
-                else if (rank == 5) {
-                  color = "#f6c28b"; // Europa League
-                }
-                else if (rank == 6) {
-                  color = "#bfe3c0"; // Conference League
-                }
-                else if (rank == 16) {
-                  color = "#fff4a3"; // Conference League
-                }
-                else if (rank >= 17) {
-                  color = "#f28b82"; // Descenso
-                }
-
-                fila.style.backgroundColor = color;
-
-                fila.innerHTML = `
-          <td>${e.rank}</td>
-          <td><img src="${e.team.logo}" alt="${e.team.name}"> ${e.team.name}</td>
-          <td>${e.all.played}</td>
-          <td>${e.all.win}</td>
-          <td>${e.all.lose}</td>
-          <td>${e.goalsDiff}</td>
-          <td><strong>${e.points}</strong></td>
-        `;
-                tbody.appendChild(fila);
-              });
+            fetch("https://v3.football.api-sports.io/standings?league=61&season=2024", {
+              headers: { "x-apisports-key": apiKey }
             })
-            .catch(err => console.log("Error cargando clasificación", err));
-        </script>
-      </tbody>
-    </table>
+              .then(res => res.json())
+              .then(data => {
+                const equipos = data.response[0].league.standings[0];
+                const tbody = document.querySelector("#tabla-clasificacion tbody");
 
-    <!-- NOTICIAS -->
+                equipos.forEach(e => {
+                  const fila = document.createElement("tr");
+
+                  // color según la posición
+                  let color = "";
+                  const rank = e.rank;
+
+                  if (rank <= 4) {
+                    color = "#aecbfa"; // Champions
+                  }
+                  else if (rank == 5) {
+                    color = "#f6c28b"; // Europa League
+                  }
+                  else if (rank == 6) {
+                    color = "#bfe3c0"; // Conference League
+                  }
+                  else if (rank == 16) {
+                    color = "#fff4a3"; // Conference League
+                  }
+                  else if (rank >= 17) {
+                    color = "#f28b82"; // Descenso
+                  }
+
+                  fila.style.backgroundColor = color;
+
+                  fila.innerHTML = `
+            <td>${e.rank}</td>
+            <td><img src="${e.team.logo}" alt="${e.team.name}"> ${e.team.name}</td>
+            <td>${e.all.played}</td>
+            <td>${e.all.win}</td>
+            <td>${e.all.lose}</td>
+            <td>${e.goalsDiff}</td>
+            <td><strong>${e.points}</strong></td>
+          `;
+                  tbody.appendChild(fila);
+                });
+              })
+              .catch(err => console.log("Error cargando clasificación", err));
+          </script>
+        </tbody>
+      </table>
+    </div>
+
     <div class="grid-noticias" id="noticias-container" data-competicion="5"></div>
 
     <script>
@@ -201,6 +231,7 @@
         fetch(`../php/getNoticias.php?competicion=${competicion}`)
           .then(res => res.json())
           .then(noticias => {
+            container.innerHTML = "";
             noticias.forEach(n => {
               const article = document.createElement('article');
               article.className = 'tarjeta';
@@ -243,7 +274,6 @@
     </div>
   </footer>
 
-  <!-- Modal-->
   <div id="loginModal" class="modal">
     <div class="modal-content">
       <span class="close">&times;</span>
@@ -261,6 +291,26 @@
     </div>
   </div>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navMenu = document.querySelector('nav');
+
+      if (mobileMenuBtn && navMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          navMenu.classList.toggle('active');
+          
+          const icono = mobileMenuBtn.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icono.className = 'fas fa-xmark';
+          } else {
+            icono.className = 'fas fa-bars';
+          }
+        });
+      }
+    });
+  </script>
+  
   <script src="../login.js"></script>
 </body>
 
