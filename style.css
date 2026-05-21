@@ -503,6 +503,16 @@ footer {
   background-color: #f2f2f2;
 }
 
+/* Botón hamburguesa */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
 
 /* RESPONSIVE  */
 
@@ -521,39 +531,57 @@ footer {
 /* 2. MÓVILES GRANDES  */
 @media (max-width: 768px) {
   header {
-    height: auto; 
-    padding: 15px 20px;
-    flex-direction: column; 
-    gap: 12px;
-    text-align: center;
+    position: relative;
+    justify-content: space-between;
+    flex-direction: row !important;
+    flex-wrap: wrap;
   }
 
-  header .logo, 
-  header .auth {
-    width: 100%;
-    text-align: center;
+  header .logo {
+    margin-left: 15px;
+    width: auto;
   }
-
+  
   header h1 {
-    font-size: 20px;
-    margin: 5px 0;
+    display: none !important;
+  }
+
+  header .auth {
+    margin-left: auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: auto;
+  }
+
+  .menu-toggle {
+    display: block;
+    order: 0;
+  }
+
+  /* Escondemos el nav por defecto en móvil */
+  nav {
+    display: none;
+    width: 100%;
+    background: #ffffff;
+  }
+
+  nav.active {
+    display: block;
   }
 
   .nav-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    text-align: center;
-  }
-
-  .nav-container::before,
-  .nav-container::after {
-    display: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
   }
 
   nav a {
-    padding: 14px 10px;
-    font-size: 13px;
+    width: 100%;
+    box-sizing: border-box;
     border-bottom: 1px solid #eee;
+    padding: 15px 20px;
+    text-align: left;
   }
 
   .contenido {
@@ -569,6 +597,10 @@ footer {
 
   .equipo {
     width: 45%;
+  }
+
+  .user-menu {
+    margin-right: 5px;
   }
 }
 

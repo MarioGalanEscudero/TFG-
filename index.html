@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <title></title>
+  <title>MultiSport Connect - Inicio</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="preload" href="style.css" as="style">
   <link rel="stylesheet" href="style.css">
@@ -11,16 +11,23 @@
 
 <body>
   <header>
-    <div class="logo">MSC</div>
-    <h1><a href="index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
+    <button class="menu-toggle" id="mobileMenuBtn" title="Abrir menú de navegación">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="logo">
+      <a href="../index.html" style="color: inherit; text-decoration: none;">MSC</a>
+    </div>
+    <h1><a href="../index.html" style="color:white; text-decoration:none;">MultiSport Connect</a></h1>
     <div class="auth">
+      <!-- Botón login -->
       <a href="#" id="loginBtn"><i class="fas fa-user-circle"></i> Iniciar sesión</a>
+      <!-- Menú de usuario -->
       <div id="userMenu" class="user-menu" style="display:none">
         <span id="userName"><i class="fas fa-user"></i> Usuario</span>
         <div class="dropdown">
-          <a href="./admin_noticias.php" class="dropdown-btn solo-admin"
-              style="text-decoration:none; color:#e21b1b; border-bottom:1px solid #eee; 
-              text-align: left; box-sizing: border-box; width: 100%; font-family: inherit;">Panel Admin</a>
+          <a href="./admin_noticias.php" class="dropdown-btn solo-admin" style="text-decoration:none; color:#e21b1b; border-bottom:1px solid #eee; 
+                text-align: left; box-sizing: border-box; width: 100%; font-family: inherit;">Panel Admin</a>
           <button id="logoutBtn" class="dropdown-btn">Cerrar sesión</button>
         </div>
       </div>
@@ -115,41 +122,100 @@
         </div>
       </section>
 
-      <section class="widget-sidebar">
+     <section class="widget-sidebar">
         <h2 class="titulo-seccion">ENCUESTA MSC</h2>
-        <div class="tarjeta-encuesta">
-          <h3>¿Quién ganará el Balón de Oro este año?</h3>
+        <div class="tarjeta-encuesta" id="bloqueEncuesta" data-id-encuesta="champions_2026">
+          <h3>¿Quién ganará la Champions League este año?</h3>
           
-          <form id="formEncuesta" action="#" method="POST">
+          <form id="formEncuesta" onsubmit="return false;">
             <label class="opcion-encuesta">
-              <input type="radio" name="balon_oro" value="vinicius">
-              <img src="https://assets.sorare.com/playerpicture/bfadcd16-02de-4e92-ae8e-851350d39b63/picture/squared-2a3e30035262328690852b0ab960765a.png" alt="Vinícius Jr." class="foto-jugador">
-              <span>Michael Olise</span>
+              <input type="radio" name="opcion_encuesta" value="psg" required>
+              <img src="futbol/img/ligue1/psg.png" alt="PSG" class="foto-jugador">
+              <span>PSG</span>
             </label>
             
             <label class="opcion-encuesta">
-              <input type="radio" name="balon_oro" value="mbappe">
-              <img src="https://www.ceroacero.es/img/jogadores/new/45/08/394508_kylian_mbappe_20260217195145.png" alt="Kylian Mbappé" class="foto-jugador">
-              <span>Kylian Mbappé</span>
+              <input type="radio" name="opcion_encuesta" value="arsenal">
+              <img src="futbol/img/premier/arsenal.png" alt="Arsenal" class="foto-jugador">
+              <span>Arsenal</span>
             </label>
             
             <label class="opcion-encuesta">
-              <input type="radio" name="balon_oro" value="haaland">
-              <img src="https://img.uefa.com/imgml/TP/players/1/2026/324x324/250016833.jpg" alt="Erling Haaland" class="foto-jugador">
-              <span>Harry Kane</span>
+              <input type="radio" name="opcion_encuesta" value="bayern_munich">
+              <img src="futbol/img/bundesliga/bayernmunchen.png" alt="Bayern de Múnich" class="foto-jugador">
+              <span>Bayern de Múnich</span>
             </label>
 
             <label class="opcion-encuesta">
-              <input type="radio" name="balon_oro" value="yamal">
-              <img src="https://assets.laliga.com/squad/2025/t178/p593109/2048x2225/p593109_t178_2025_1_001_000.png" alt="Lamine Yamal" class="foto-jugador">
-              <span>Lamine Yamal</span>
+              <input type="radio" name="opcion_encuesta" value="atletico_madrid">
+              <img src="futbol/img/laliga/atlmadrid.png" alt="Atlético de Madrid" class="foto-jugador">
+              <span>Atlético de Madrid</span>
             </label>
             
-            <button type="submit" class="btn-votar">Enviar voto</button>
+            <button type="submit" class="btn-votar" id="btnVotar">Enviar voto</button>
           </form>
+
+          <div id="mensajeGracias" style="display: none; text-align: center; padding: 15px; background: #e8f5e9; color: #2e7d32; border-radius: 6px; margin-top: 15px; font-weight: bold;">
+            <i class="fas fa-check-circle"></i> ¡Gracias por tu votación en MultiSport Connect!
+            
+            <button id="btnCambiarVoto" style="display: block; margin: 10px auto 0 auto; background: transparent; color: #2e7d32; border: 1px solid #2e7d32; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; font-family: inherit; transition: all 0.2s;">
+              <i class="fas fa-edit"></i> ¿Quieres cambiar tu voto?
+            </button>
+          </div>
         </div>
       </section>
 
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const bloqueEncuesta = document.getElementById('bloqueEncuesta');
+          const formEncuesta = document.getElementById('formEncuesta');
+          const mensajeGracias = document.getElementById('mensajeGracias');
+          const btnVotar = document.getElementById('btnVotar');
+          const btnCambiarVoto = document.getElementById('btnCambiarVoto');
+
+          const idEncuestaActual = bloqueEncuesta.getAttribute('data-id-encuesta');
+          const claveLocalStorage = `msc_encuesta_${idEncuestaActual}`;
+
+          // 1. Comprobar si ya existe un voto guardado
+          if (localStorage.getItem(claveLocalStorage)) {
+            desactivarEncuesta();
+          }
+
+          // 2. Escuchar el envío del formulario
+          formEncuesta.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const opcionSeleccionada = formEncuesta.elements['opcion_encuesta'].value;
+
+            if (opcionSeleccionada) {
+              localStorage.setItem(claveLocalStorage, opcionSeleccionada);
+              desactivarEncuesta();
+            }
+          });
+
+          // 3. Escuchar el botón para cambiar el voto
+          if (btnCambiarVoto) {
+            btnCambiarVoto.addEventListener('click', () => {
+              localStorage.removeItem(claveLocalStorage);
+              location.reload();
+            });
+          }
+
+          function desactivarEncuesta() {
+            if (btnVotar) btnVotar.style.display = 'none';
+            
+            const inputs = formEncuesta.querySelectorAll('input[type="radio"]');
+            inputs.forEach(input => {
+              input.disabled = true;
+              if (input.value === localStorage.getItem(claveLocalStorage)) {
+                input.checked = true;
+              }
+            });
+
+            // Mostramos el mensaje
+            mensajeGracias.style.display = 'block';
+          }
+        });
+      </script>
     </aside>
   </main>
 
@@ -192,6 +258,26 @@
     </div>
   </div>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navMenu = document.querySelector('nav');
+
+      if (mobileMenuBtn && navMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          navMenu.classList.toggle('active');
+          
+          const icono = mobileMenuBtn.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icono.className = 'fas fa-xmark';
+          } else {
+            icono.className = 'fas fa-bars';
+          }
+        });
+      }
+    });
+  </script>
+  
   <script src="login.js"></script>
 </body>
 
