@@ -1,4 +1,8 @@
-# TFG-1. Tecnologías Utilizadas
+# TFG-
+1. Integrantes del grupo
+Mario Galán y Carlos Peñuela.
+
+2. Tecnologías Utilizadas
 Para el desarrollo de MultiSport Connect hemos utilizado estas tecnologías:
 
 Frontend: HTML5 -- Estructuración de las páginas principales, secciones de deportes y paneles de control.
@@ -18,9 +22,6 @@ MySQL: Almacenamiento relacional de la información mediante tablas interconecta
 APIs Externas:
 
 API-Sports, balldontlie.io: Integración de datos de terceros en tiempo real para la obtención automática de clasificaciones y estadísticas de los deportes.
-
-2. Integrantes del grupo
-Mario Galán y Carlos Peñuela.
 
 3. Instrucciones de Ejecución o Despliegue en Local
 --Requisitos Previos
